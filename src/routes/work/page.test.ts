@@ -13,21 +13,27 @@ const { mockPage } = vi.hoisted(() => ({
 }));
 vi.mock('$app/state', () => ({ page: mockPage }));
 vi.mock('$app/paths', () => ({ base: '' }));
-vi.mock('$app/navigation', () => ({ replaceState: vi.fn() }));
+// jsdom mount runs as the client — browser:true so the ?category synchronous init
+// (guarded by `browser` in +page.svelte to stay prerender-safe) reads the URL.
+vi.mock('$app/environment', () => ({ browser: true }));
+// afterNavigate is a no-op in tests (no real navigation fires) — it only drives the
+// back/forward filter restore, which is exercised manually at the Phase gate.
+vi.mock('$app/navigation', () => ({ replaceState: vi.fn(), afterNavigate: vi.fn() }));
 
-import { mount, unmount } from 'svelte';
+import { flushSync, mount, unmount } from 'svelte';
 import { replaceState } from '$app/navigation';
+import type { Video } from '$lib/data';
 import Page from './+page.svelte';
 
 // SvelteKit's PageLoad generic widens the awaited return to `void | (... & Record<string, any>)`,
 // which blocks direct property access. Narrowing through a small helper preserves the
-// real runtime shape while keeping the static `import { load }` form. Plan 03-01's
-// downstream contract requires removing the lazy `loadPage()` indirection AND the
-// `@ts-expect-error` directive — this narrow is the route-test equivalent.
-async function callLoad(event: Parameters<typeof load>[0]): Promise<{ videos: { featured: boolean; published: string }[] }> {
+// real runtime shape while keeping the static `import { load }` form. The narrow returns
+// the real `{ videos: Video[] }` shape so the result can also feed the mount tests'
+// `props: { data }` (the page renders full Video records).
+async function callLoad(event: Parameters<typeof load>[0]): Promise<{ videos: Video[] }> {
   const result = await load(event);
   if (!result) throw new Error('load() returned void');
-  return result as { videos: { featured: boolean; published: string }[] };
+  return result as { videos: Video[] };
 }
 
 describe('/work +page.ts load — GRID-02 + D-24 + D-25', () => {
@@ -122,11 +128,11 @@ describe('/work — PAGE-02 category filter (mount)', () => {
     component = mount(Page, { target: makeHost(), props: { data } });
 
     chipByLabel('Reel').click();
-    await Promise.resolve();
+    flushSync();
     expect(gridItems().length).toBe(4);
 
     chipByLabel('All').click();
-    await Promise.resolve();
+    flushSync();
     expect(gridItems().length).toBe(56);
   });
 
@@ -134,7 +140,7 @@ describe('/work — PAGE-02 category filter (mount)', () => {
     mockPage.url = new URL('http://localhost/work/?category=reel');
     const data = await callLoad({} as Parameters<typeof load>[0]);
     component = mount(Page, { target: makeHost(), props: { data } });
-    await Promise.resolve();
+    flushSync();
     expect(gridItems().length).toBe(4);
   });
 
@@ -143,12 +149,12 @@ describe('/work — PAGE-02 category filter (mount)', () => {
     component = mount(Page, { target: makeHost(), props: { data } });
 
     chipByLabel('Reel').click();
-    await Promise.resolve();
+    flushSync();
     const reelCall = vi.mocked(replaceState).mock.calls.at(-1);
     expect(String(reelCall?.[0])).toMatch(/\/work\/\?category=reel$/);
 
     chipByLabel('All').click();
-    await Promise.resolve();
+    flushSync();
     const allCall = vi.mocked(replaceState).mock.calls.at(-1);
     expect(String(allCall?.[0])).toBe('/work/');
   });
@@ -156,7 +162,7 @@ describe('/work — PAGE-02 category filter (mount)', () => {
   it('Test E (empty-state guard): empty videos + ?category=reel renders the empty-state copy + clear control', async () => {
     mockPage.url = new URL('http://localhost/work/?category=reel');
     component = mount(Page, { target: makeHost(), props: { data: { videos: [] } } });
-    await Promise.resolve();
+    flushSync();
 
     expect(host.textContent).toContain('No videos in this category yet.');
     const clear = Array.from(host.querySelectorAll('button')).find((b) =>
