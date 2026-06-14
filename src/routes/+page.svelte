@@ -1,23 +1,21 @@
 <!--
-  Phase 4 HERO-01 / HERO-02 / HERO-03: reel-led home composition.
+  Phase 2 HOME-01..05 + CONT-02: the carousel-first home composition.
 
-  Replaces the Phase 1 splash entirely (D-15). Owns:
-    - <HeroPoster />: full-bleed hero + name + tagline + PLAY REEL CTA + sentinel
-    - Featured grid: 8 VideoCards (eager={true} on every card — D-22)
-    - "View All Work →" overflow link (D-28)
+  Replaces the inherited _four featured-grid home (D-22/D-28) with the
+  YouTube-style layout:
+    - <HeroPoster />: full-bleed (height-capped, HOME-05) hero + sentinel.
+    - {#each data.rows} of <CarouselRow>: one horizontal carousel per non-empty
+      category, in the loader's PBS-first display order (CONT-02 / HOME-01).
+    - eager={i === 0} flags ONLY the first (PBS) row above-the-fold for LCP;
+      CarouselRow internally narrows that to its first ≤5 cards (UI-07/QUAL-03).
 
-  Discovery model: hero scroll-cue + grid + View-All link communicate intent.
-  No section heading above the grid (D-27 sam-hendi-faithful).
-
-  ESLint: svelte/no-navigation-without-resolve disabled — View All anchor uses
-  base-path-safe `${base}/work` (same idiom as VideoCard + TopNav).
+  The catalog-wide /work overflow page (the old grid's overflow link) is a
+  Phase 3 concern, not the carousel home — intentionally not here.
 -->
 <script lang="ts">
-  /* eslint-disable svelte/no-navigation-without-resolve */
   import type { PageData } from './$types';
-  import { base } from '$app/paths';
   import HeroPoster from '$lib/components/HeroPoster.svelte';
-  import VideoCard from '$lib/components/VideoCard.svelte';
+  import CarouselRow from '$lib/components/CarouselRow.svelte';
 
   let { data }: { data: PageData } = $props();
 </script>
@@ -32,18 +30,8 @@
 
 <HeroPoster />
 
-<section class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
-  <ul class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3">
-    {#each data.videos as video (video.id)}
-      <VideoCard {video} eager={true} />
-    {/each}
-  </ul>
-
-  <a
-    href={`${base}/work`}
-    data-sveltekit-preload-data="hover"
-    class="block text-center mt-8 text-sm tracking-widest uppercase hover:underline"
-  >
-    View All Work →
-  </a>
-</section>
+<div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+  {#each data.rows as row, i (row.category)}
+    <CarouselRow category={row.category} videos={row.videos} eager={i === 0} />
+  {/each}
+</div>
