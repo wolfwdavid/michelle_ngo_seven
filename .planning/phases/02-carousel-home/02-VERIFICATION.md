@@ -1,8 +1,8 @@
 ---
 phase: 02-carousel-home
 verified: 2026-06-14T16:35:00Z
-status: human_needed
-score: 6/6 must-haves verified (automated); 2 interactive behaviors deferred to manual UAT
+status: passed
+score: 6/6 must-haves verified (automated); 3 interactive behaviors confirmed via manual UAT (02-HUMAN-UAT.md, all pass)
 re_verification: # initial verification
   previous_status: null
 human_verification:
