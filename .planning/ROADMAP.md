@@ -43,7 +43,11 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. Each card displays the poster/thumbnail, title, and category tag
   4. Clicking or activating a card navigates to that video's watch page (`/watch/[id]`)
   5. A hero/intro area above the carousels establishes Michelle's filmmaker identity
-**Plans**: TBD
+**Plans**: 4 plans
+  - [ ] 02-01-author-tests-PLAN.md — Wave 0: author +page.test.ts, CarouselRow.test.ts, extend HeroPoster.test.ts (HOME-01..05, CONT-02)
+  - [ ] 02-02-loader-grouping-PLAN.md — Rewrite +page.ts into PBS-first grouped { category, videos }[] rows (CONT-02, HOME-01)
+  - [ ] 02-03-carousel-row-component-PLAN.md — Build CarouselRow.svelte + additive VideoCard class prop + height-cap HeroPoster (HOME-01..05)
+  - [ ] 02-04-home-integration-PLAN.md — Compose +page.svelte (HeroPoster + CarouselRow stack) + build/prerender gate (HOME-01..05, CONT-02)
 
 ### Phase 3: Watch & Pages
 **Goal**: Visitors can play any selected video and reach the standard filmmaker-portfolio pages.
@@ -86,7 +90,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Fork & Foundation | 0/2 | Not started | - |
-| 2. Carousel Home | 0/TBD | Not started | - |
+| 2. Carousel Home | 0/4 | Not started | - |
 | 3. Watch & Pages | 0/TBD | Not started | - |
 | 4. Responsive & Accessibility | 0/TBD | Not started | - |
 | 5. Deploy | 0/TBD | Not started | - |
