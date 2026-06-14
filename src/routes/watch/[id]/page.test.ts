@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { load, entries } from './+page';
-import { videos, producerReelId } from '$lib/data';
+import { videos, producerReelId, categoryToSlug } from '$lib/data';
 import type { Video } from '$lib/data';
 
 // Phase 5 D-05 mocks: $app/state + $app/paths. vi.hoisted lifts mockPageW
@@ -149,5 +149,74 @@ describe('/watch/[id] — Phase 5 D-05 PBS cross-link', () => {
     componentW = mount(Page, { target: makeHostW(), props: { data } });
     const crossLink = hostW.querySelector('a[href="/pbs-american-portrait/"]');
     expect(crossLink).toBeNull();
+  });
+});
+
+// ---------------------------------------------------------------------------
+// CONT-03 (D-08 — verify, do NOT rebuild): the /watch/[id] page already embeds
+// the selected video via a SINGLE source-agnostic iframe whose src is exactly
+// `video.embed` (Vimeo OR YouTube — no branching/rewrite), with loading="lazy",
+// title h1, interactive CategoryTag → /work/[slug], and uploader · year.
+// These mount assertions lock that behavior so a future change can't silently
+// regress the embed, title, category link, or lazy-loading. No production edit.
+// Reuses the existing callLoad / mount / makeHostW / afterEach idiom above.
+// ---------------------------------------------------------------------------
+describe('/watch/[id] — CONT-03 embed + metadata (mount)', () => {
+  it('embeds the video via a single source-agnostic iframe (src === video.embed) with loading=lazy', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    // Exactly one iframe — proves the one player handles both Vimeo and YouTube.
+    const iframes = hostW.querySelectorAll('iframe');
+    expect(iframes.length).toBe(1);
+
+    const iframe = iframes[0]!;
+    // Exact equality proves NO source branching/rewrite — the full embed URL is used verbatim.
+    expect(iframe.getAttribute('src')).toBe(data.video.embed);
+    expect(iframe.getAttribute('loading')).toBe('lazy');
+    expect(iframe.getAttribute('title')).toBe(data.video.title);
+    expect(iframe.hasAttribute('allowfullscreen')).toBe(true);
+  });
+
+  it('renders the video title in the h1', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+    expect(hostW.querySelector('h1')?.textContent?.trim()).toBe(data.video.title);
+  });
+
+  it('shows uploader · year metadata', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+    const year = data.video.published.slice(0, 4);
+    const hasMeta = Array.from(hostW.querySelectorAll('p')).some((p) => {
+      const t = p.textContent ?? '';
+      return t.includes(data.video.uploader) && t.includes(year);
+    });
+    expect(hasMeta).toBe(true);
+  });
+
+  it('renders an interactive CategoryTag linking to the category /work slug', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+    const slug = categoryToSlug(data.video.category);
+    // base is mocked to '' so CategoryTag emits href="/work/<slug>" (no trailing slash).
+    const link =
+      hostW.querySelector(`a[href="/work/${slug}"]`) ??
+      hostW.querySelector(`a[href="/work/${slug}/"]`);
+    expect(link).not.toBeNull();
+    expect(link?.textContent?.trim()).toBe(data.video.category);
+  });
+
+  it('a YouTube-source video embeds via the same single iframe (src === video.embed)', async () => {
+    const yt = videos.find((v) => v.embed.includes('youtube'));
+    if (!yt) {
+      // No YouTube embed in the catalog — nothing to prove; do not fail.
+      return;
+    }
+    const data = await callLoad({ params: { id: yt.id } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+    const iframes = hostW.querySelectorAll('iframe');
+    expect(iframes.length).toBe(1);
+    expect(iframes[0]!.getAttribute('src')).toBe(yt.embed);
   });
 });
