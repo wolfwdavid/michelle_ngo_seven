@@ -1,5 +1,8 @@
-name: Deploy to GitHub Pages
+name: Deploy to GitHub Pages (michelle_ngo_seven — apex / root base path)
 
+# Single deploy workflow: push to main → build at root base path (BASE_PATH='')
+# → deploy to GitHub Pages at the custom domain michellengo.net.
+# No subpath staging workflow: _seven serves directly at the apex domain.
 on:
   push:
     branches: [main]
@@ -35,10 +38,15 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build
+      - name: Build (apex — root base path, BASE_PATH unset)
         env:
-          BASE_PATH: /${{ github.event.repository.name }}
+          BASE_PATH: ''
         run: pnpm build
+
+      - name: Verify CNAME in build artifact
+        run: |
+          test -f build/CNAME || (echo "build/CNAME missing — DEPL-03 CNAME assertion not in artifact" && exit 1)
+          echo "build/CNAME content: $(cat build/CNAME)"
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
