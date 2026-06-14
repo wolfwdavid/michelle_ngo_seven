@@ -114,3 +114,29 @@ describe('VideoCard — GRID-04 click target (D-13, D-14)', () => {
     expect(host.querySelectorAll('a').length).toBe(1);
   });
 });
+
+describe('VideoCard — Phase 2 additive class prop (UI-SPEC Pitfall 3)', () => {
+  it('no class prop → root <li> has empty className (behavior unchanged)', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel() } });
+    const li = host.querySelector('li');
+    expect(li).not.toBeNull();
+    expect(li?.className).toBe('');
+  });
+
+  it('class prop is applied to the root <li> (track item width/snap)', () => {
+    component = mount(VideoCard, {
+      target: makeHost(),
+      props: { video: reel(), class: 'snap-start shrink-0 w-[70vw]' },
+    });
+    const li = host.querySelector('li');
+    expect(li?.className).toBe('snap-start shrink-0 w-[70vw]');
+  });
+
+  it('class prop does not introduce a second <a> (still single-link card)', () => {
+    component = mount(VideoCard, {
+      target: makeHost(),
+      props: { video: reel(), class: 'w-64' },
+    });
+    expect(host.querySelectorAll('a').length).toBe(1);
+  });
+});

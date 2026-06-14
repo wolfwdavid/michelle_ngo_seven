@@ -33,13 +33,15 @@
     video: Video;
     /** First 8 cards above the fold pass eager={true} (D-17). */
     eager?: boolean;
+    /** Additive (Phase 2 / UI-SPEC Pitfall 3): extra classes for the track <li> (default ''). */
+    class?: string;
   };
-  let { video, eager = false }: Props = $props();
+  let { video, eager = false, class: className = '' }: Props = $props();
 
   let loaded = $state(false);
 </script>
 
-<li>
+<li class={className}>
   <a
     href={`${base}/watch/${video.id}`}
     data-sveltekit-preload-data="hover"
