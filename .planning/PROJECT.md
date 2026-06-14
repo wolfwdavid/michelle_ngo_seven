@@ -1,0 +1,81 @@
+# Michelle Ngo — Filmmaker Portfolio (michelle_ngo_seven)
+
+## What This Is
+
+A new SvelteKit static website that replaces https://michellengo.net/ — the portfolio for filmmaker/director Michelle Ngo. The signature of this build is a **YouTube-style front page**: Michelle's work organized into horizontal, scrollable carousel rows grouped by category (PBS, Promos & Trailers, Branded Content, Documentary/Short, Reel, Personal/Tribute, Educational/Nonprofit, Other). It is hosted on GitHub Pages at the custom domain `michellengo.net`.
+
+## Core Value
+
+The front page must present Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows — a visitor lands and can scan and play her films within seconds. If everything else fails, the carousel home must work.
+
+## Requirements
+
+### Validated
+
+(None yet — ship to validate)
+
+### Active
+
+- [ ] Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
+- [ ] Each carousel row scrolls horizontally; each card shows poster/thumbnail, title, and category
+- [ ] Clicking a card opens the video (dedicated watch page reused from _four's `/watch/[id]`)
+- [ ] Video catalog sourced from the existing curated `videos.json` (Vimeo + YouTube embeds, 8 categories)
+- [ ] About / Bio page
+- [ ] Work page — full browsable catalog (grid + category filter) beyond the home carousels
+- [ ] Press page — press mentions / features / credits
+- [ ] Contact page
+- [ ] Responsive, accessible (keyboard-navigable carousels, AA contrast)
+- [ ] Deploys to GitHub Pages at custom domain `michellengo.net` (CNAME, root base path)
+
+### Out of Scope
+
+- Re-scraping Vimeo/YouTube to rebuild the catalog — reusing the existing curated `videos.json` (can top up later if gaps surface)
+- CMS / backend — static site only
+- User accounts, comments, or any dynamic server features — it's a portfolio
+- Cinematic full-bleed scroll-snap reel as the primary home (that's _three's model; _seven is card-carousel-first)
+
+## Context
+
+- **Greenfield repo** at `michelle_ngo_websites/michelle_ngo_seven` (empty, git initialized). Remote: https://github.com/wolfwdavid/michelle_ngo_seven.git
+- **Forking `michelle_ngo_four`** as the base: SvelteKit 2.59 + Svelte 5.55 + Tailwind v4, `adapter-static`, `videos.json` (8 categories, Zod-validated), `VideoCard`/`HeroPoster`/`TopNav`/`MobileMenu`/`Footer`/`CategoryTag`/`ContactBlock` components, OKLCH category color tokens, and working GitHub Pages deploy workflows. The home page is the main thing being redesigned.
+- **Sibling references:** `_three` (advanced — cinematic hero, `ReelStage` scroll-snap, self-hosted fonts, deep validation/sync) and `_two` (46 projects, 5 categories) are available to borrow patterns/assets from.
+- **Design inspiration:** isotopefilms.com, yvonnerusso.com/press, samhendi.com — clean, cinematic filmmaker/director portfolios.
+- **Content sources** (for reference / top-up): Vimeo channel https://vimeo.com/user2149742 and YouTube playlist PLhEPAS8SmKIPCy_PRLgJJPQqi2OxcrMhZ.
+- **Skills to apply during UI/build:** UI/UX Pro Max and Anthropic Frontend Design.
+
+## Constraints
+
+- **Tech stack**: SvelteKit + Svelte 5 + Tailwind v4 + `adapter-static` — match `_four` so forked components/data work without rewrites.
+- **Hosting**: GitHub Pages — fully static prerendered output; root base path for custom domain `michellengo.net`.
+- **Content**: Reuse curated `videos.json`; do not rebuild the catalog from scratch in v1.
+- **Compatibility**: Embeds are Vimeo + YouTube iframes — must lazy-load and not block carousel scroll/LCP.
+
+## Key Decisions
+
+| Decision | Rationale | Outcome |
+|----------|-----------|---------|
+| Fork `michelle_ngo_four` as base | Closest to the YouTube-card model; reuses embeds, data, tokens, deploy config | — Pending |
+| Reuse existing `videos.json` | Catalog already curated across siblings; fastest path to content | — Pending |
+| YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | — Pending |
+| Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | — Pending |
+| Custom domain `michellengo.net` via CNAME | It is directly replacing that live site | — Pending |
+
+## Evolution
+
+This document evolves at phase transitions and milestone boundaries.
+
+**After each phase transition** (via `/gsd:transition`):
+1. Requirements invalidated? → Move to Out of Scope with reason
+2. Requirements validated? → Move to Validated with phase reference
+3. New requirements emerged? → Add to Active
+4. Decisions to log? → Add to Key Decisions
+5. "What This Is" still accurate? → Update if drifted
+
+**After each milestone** (via `/gsd:complete-milestone`):
+1. Full review of all sections
+2. Core Value check — still the right priority?
+3. Audit Out of Scope — reasons still valid?
+4. Update Context with current state
+
+---
+*Last updated: 2026-06-14 after initialization*
