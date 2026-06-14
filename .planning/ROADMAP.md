@@ -46,7 +46,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 4 plans
   - [x] 02-01-author-tests-PLAN.md — Wave 0: author +page.test.ts, CarouselRow.test.ts, extend HeroPoster.test.ts (HOME-01..05, CONT-02)
   - [x] 02-02-loader-grouping-PLAN.md — Rewrite +page.ts into PBS-first grouped { category, videos }[] rows (CONT-02, HOME-01)
-  - [ ] 02-03-carousel-row-component-PLAN.md — Build CarouselRow.svelte + additive VideoCard class prop + height-cap HeroPoster (HOME-01..05)
+  - [x] 02-03-carousel-row-component-PLAN.md — Build CarouselRow.svelte + additive VideoCard class prop + height-cap HeroPoster (HOME-01..05)
   - [ ] 02-04-home-integration-PLAN.md — Compose +page.svelte (HeroPoster + CarouselRow stack) + build/prerender gate (HOME-01..05, CONT-02)
 
 ### Phase 3: Watch & Pages

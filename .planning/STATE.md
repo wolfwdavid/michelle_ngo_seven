@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-01-PLAN.md (Wave 0 tests)
-last_updated: "2026-06-14T20:14:35.805Z"
+stopped_at: Completed 02-03-PLAN.md (CarouselRow + VideoCard class prop + HeroPoster cap)
+last_updated: "2026-06-14T20:17:24.139Z"
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 6
-  completed_plans: 4
+  completed_plans: 5
 ---
 
 # Project State
@@ -50,6 +50,7 @@ Plan: 2 of 4
 | Phase 01 P02 | 2 min | 2 tasks | 2 files |
 | Phase 02 P02 | 4 | 1 tasks | 1 files |
 | Phase 02 P01 | 10 | 3 tasks | 3 files |
+| Phase 02 P03 | 11 | 3 tasks | 5 files |
 
 ## Accumulated Context
 
@@ -67,6 +68,8 @@ Recent decisions affecting current work:
 - [Phase 01]: Single push-to-main deploy workflow (BASE_PATH='' apex root); dropped _four subpath staging
 - [Phase 02]: Home loader returns PBS-first grouped { category, videos }[] rows (no new data-layer helper)
 - [Phase 02]: Renamed home loader test +page.test.ts -> page.test.ts: + prefix is SvelteKit-reserved and aborts svelte-kit sync/build
+- [Phase 02]: Additive class? prop on VideoCard (Pitfall 3): valid <ul>/<li> snap track items, zero behavior change
+- [Phase 02]: CarouselRow: pure Svelte 5 runes, SSR-safe scroll affordance, native CSS scroll-snap (no JS scroll engine)
 
 ### Pending Todos
 
@@ -82,6 +85,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-14T20:14:07.572Z
-Stopped at: Completed 02-01-PLAN.md (Wave 0 tests)
+Last session: 2026-06-14T20:17:24.134Z
+Stopped at: Completed 02-03-PLAN.md (CarouselRow + VideoCard class prop + HeroPoster cap)
 Resume file: None
