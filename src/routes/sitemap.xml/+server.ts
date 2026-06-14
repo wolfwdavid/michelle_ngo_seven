@@ -12,7 +12,7 @@
  * robots policy references this file via Sitemap: directive in robots.txt.
  *
  * BASE_PATH note: this file emits ABSOLUTE production URLs (https://michellengo.net/...).
- * Staging deploys at wolfwdavid.github.io/michelle_ngo_four/ will emit a sitemap
+ * Staging deploys at wolfwdavid.github.io/michelle_ngo_seven/ will emit a sitemap
  * with the wrong host — acceptable because (a) staging is noindex per D-11, (b)
  * search engines won't crawl staging, and (c) the production build with BASE_PATH=''
  * emits the same sitemap content unchanged.
