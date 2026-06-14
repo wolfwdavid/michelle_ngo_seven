@@ -23,10 +23,10 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Pages
 
-- [ ] **PAGE-01**: About / Bio page presenting Michelle's background
+- [x] **PAGE-01**: About / Bio page presenting Michelle's background
 - [ ] **PAGE-02**: Work page — full browsable catalog (grid + category filter) beyond the home carousels
-- [ ] **PAGE-03**: Press page — press mentions, features, and credits
-- [ ] **PAGE-04**: Contact page with contact info / form
+- [x] **PAGE-03**: Press page — press mentions, features, and credits
+- [x] **PAGE-04**: Contact page with contact info / form
 - [x] **PAGE-05**: Global navigation (top nav + mobile menu) and footer present on every page
 
 ### Quality
@@ -81,10 +81,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CONT-01 | Phase 1 | Complete |
 | CONT-02 | Phase 2 | Complete |
 | CONT-03 | Phase 3 | Complete |
-| PAGE-01 | Phase 3 | Pending |
+| PAGE-01 | Phase 3 | Complete |
 | PAGE-02 | Phase 3 | Pending |
-| PAGE-03 | Phase 3 | Pending |
-| PAGE-04 | Phase 3 | Pending |
+| PAGE-03 | Phase 3 | Complete |
+| PAGE-04 | Phase 3 | Complete |
 | PAGE-05 | Phase 1 | Complete |
 | QUAL-01 | Phase 4 | Pending |
 | QUAL-02 | Phase 4 | Pending |
