@@ -12,14 +12,15 @@ The front page must present Michelle's body of work as an immediately browsable,
 
 ### Validated
 
-(None yet — ship to validate)
+- ✓ Video catalog loads through a Zod-validated data layer; an invalid `videos.json` entry fails the build (CONT-01) — Phase 1
+- ✓ Global navigation (top nav + mobile menu) and footer render on every page (PAGE-05) — Phase 1
+- ✓ Clean fork of `_four` running as `_seven` on the same stack (SvelteKit 2.59 / Svelte 5 / Tailwind v4 / adapter-static); `pnpm build` green, 168 tests pass — Phase 1
 
 ### Active
 
 - [ ] Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
 - [ ] Each carousel row scrolls horizontally; each card shows poster/thumbnail, title, and category
 - [ ] Clicking a card opens the video (dedicated watch page reused from _four's `/watch/[id]`)
-- [ ] Video catalog sourced from the existing curated `videos.json` (Vimeo + YouTube embeds, 8 categories)
 - [ ] About / Bio page
 - [ ] Work page — full browsable catalog (grid + category filter) beyond the home carousels
 - [ ] Press page — press mentions / features / credits
@@ -54,7 +55,9 @@ The front page must present Michelle's body of work as an immediately browsable,
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Fork `michelle_ngo_four` as base | Closest to the YouTube-card model; reuses embeds, data, tokens, deploy config | — Pending |
+| Fork `michelle_ngo_four` as base | Closest to the YouTube-card model; reuses embeds, data, tokens, deploy config | ✓ Good — forked clean, built green (Phase 1) |
+| Use pnpm 11.0.9 (not npm) | `_four` pins pnpm + engine-strict; roadmap's "npm install" wording was loose | ✓ Good (Phase 1) |
+| Local branch `master` ≠ deploy trigger `main` | Deploy workflow triggers on `main`; align branch/remote default before Phase 5 cutover | — Pending (Phase 5) |
 | Reuse existing `videos.json` | Catalog already curated across siblings; fastest path to content | — Pending |
 | YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | — Pending |
 | Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | — Pending |
@@ -78,4 +81,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-14 after initialization*
+*Last updated: 2026-06-14 after Phase 1 (Fork & Foundation) complete*
