@@ -22,3 +22,18 @@ class IntersectionObserverStub {
 
 globalThis.IntersectionObserver =
   IntersectionObserverStub as unknown as typeof IntersectionObserver;
+
+// Phase 4 D-01: register vitest-axe's toHaveNoViolations matcher for the ui project.
+// axe proves STRUCTURE only — color-contrast does NOT run under jsdom (RESEARCH Pitfall 1);
+// contrast is proven by the computed table in 04-A11Y-AUDIT.md + the --color-muted token.
+import 'vitest-axe/extend-expect';
+
+// TS augmentation: surface vitest-axe matchers on vitest's Assertion type so
+// `expect(results).toHaveNoViolations()` type-checks under `pnpm check`.
+// The project runs `globals: false`, so we augment the 'vitest' module specifically.
+import type { AxeMatchers } from 'vitest-axe/matchers';
+declare module 'vitest' {
+  // eslint-disable-next-line @typescript-eslint/no-empty-object-type
+  interface Assertion<T = unknown> extends AxeMatchers {}
+  interface AsymmetricMatchersContaining extends AxeMatchers {}
+}
