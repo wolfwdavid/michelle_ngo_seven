@@ -1,11 +1,17 @@
 <!--
-  Phase 6 PRES-01 / PRES-02: /press broadcast credits page.
+  _seven Phase 3 PAGE-03 (D-05): /press broadcast credits page.
 
-  Decisions implemented:
+  Phase 3 restyle: the editorial header is now rendered through the shared
+  <PageTitleBand /> (cinematic title band — large uppercase h1 over generous
+  dark space + subtle accent rule, no imagery, no new tokens / UI-12). The
+  network-grouped credit sections, watch links, prestige order, and max-w-3xl
+  reading column are all preserved unchanged.
+
+  Inherited decisions (still in force):
     D-08 — credits derived from videos.json (filter uploader !== 'Michelle Ngo')
     D-09 — uploader strings used verbatim as network labels (no normalization)
     D-10 — prestige order locked in _pressCredits.ts PRESTIGE_ORDER
-    D-12 — composition: <h1>Press</h1> + <section>/<h2>/<ul> blocks
+    D-12 — composition: title band + <section>/<h2>/<ul> blocks
     D-13 — per-credit row = inline-link to /watch/[id] (title only, no date/role)
     D-14 — container max-w-3xl (editorial reading width, NOT max-w-7xl)
     D-15 — section vertical rhythm space-y-12 md:space-y-16
@@ -18,6 +24,7 @@
   /* eslint-disable svelte/no-navigation-without-resolve */
   import type { PageData } from './$types';
   import { base } from '$app/paths';
+  import PageTitleBand from '$lib/components/PageTitleBand.svelte';
 
   let { data }: { data: PageData } = $props();
 </script>
@@ -31,7 +38,7 @@
 </svelte:head>
 
 <main class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-  <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-wider">Press</h1>
+  <PageTitleBand title="Press" />
 
   <div class="mt-10 md:mt-12 space-y-12 md:space-y-16">
     {#each data.groups as group (group.network)}

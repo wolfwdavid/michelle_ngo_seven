@@ -112,4 +112,16 @@ describe('/press render — D-12, D-13, D-14, D-15, D-16', () => {
     expect(main?.className).toContain('sm:px-6');
     expect(main?.className).toContain('lg:px-8');
   });
+
+  it('renders the cinematic title band: h1 inside <header>, exactly one accent rule (Phase 3 D-05/D-06)', async () => {
+    const data = await callLoad();
+    component = mount(Page, { target: makeHost(), props: { data } });
+    const bandH1 = host.querySelector('header h1');
+    expect(bandH1).not.toBeNull();
+    expect(bandH1?.textContent?.trim()).toBe('Press');
+    const rules = Array.from(host.querySelectorAll('div')).filter(
+      (d) => d.className.includes('w-12') && d.className.includes('h-0.5')
+    );
+    expect(rules.length).toBe(1);
+  });
 });
