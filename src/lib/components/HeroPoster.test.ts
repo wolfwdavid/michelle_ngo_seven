@@ -77,3 +77,29 @@ describe('HeroPoster — sentinel for TopNav IntersectionObserver (D-14)', () =>
     expect(sentinel).not.toBeNull();
   });
 });
+
+// ---------------------------------------------------------------------------
+// Phase 2 Wave 0 (TDD/Nyquist): HOME-05 carousel-first height cap.
+//
+// The home page is YouTube-style carousel-FIRST — the hero must not bury the
+// first carousel row below the fold. UI-SPEC §Hero/Intro Band caps the hero to
+// a viewport-fraction (min-h-[60vh] md:min-h-[70vh]) instead of full min-h-dvh,
+// while keeping #hero-sentinel for TopNav's scroll-transparency observer.
+//
+// The `not.toMatch(/min-h-dvh/)` assertion is the load-bearing one: it FAILS
+// against the inherited full-bleed hero (min-h-dvh) and turns GREEN when Plan
+// 02-04 caps the height. This is the RED bar for HOME-05.
+// ---------------------------------------------------------------------------
+describe('HeroPoster — HOME-05 carousel-first height cap', () => {
+  it('hero section is height-capped to viewport-fraction (min-h-[60vh]), NOT full min-h-dvh', () => {
+    component = mount(HeroPoster, { target: makeHost(), props: {} });
+    const section = host.querySelector('section');
+    expect(section?.className).toMatch(/min-h-\[60vh\]/);
+    expect(section?.className).not.toMatch(/min-h-dvh/);
+  });
+
+  it('retains #hero-sentinel for TopNav scroll-transparency observer', () => {
+    component = mount(HeroPoster, { target: makeHost(), props: {} });
+    expect(host.querySelector('#hero-sentinel')).not.toBeNull();
+  });
+});
