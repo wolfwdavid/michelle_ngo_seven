@@ -1,10 +1,11 @@
 ---
 phase: 2
 slug: carousel-home
-status: draft
+status: approved
 shadcn_initialized: false
 preset: none
 created: 2026-06-14
+reviewed_at: 2026-06-14
 ---
 
 # Phase 2 — UI Design Contract: Carousel Home
@@ -67,7 +68,7 @@ Declared values (multiples of 4; expressed as Tailwind utilities the executor wi
 
 | Token | Value | Tailwind | Usage in this phase |
 |-------|-------|----------|---------------------|
-| xs | 4px | `gap-1` / `p-1` | Card meta vertical rhythm (`space-y-0.5` is the existing 2px exception inside VideoCard meta — keep as-is) |
+| xs | 4px | `gap-1` / `p-1` | Smallest gaps authored in this phase (arrow-icon padding, tight inline groups) |
 | sm | 8px | `gap-2` | Inter-card gap inside a row track on mobile |
 | md | 16px | `gap-4` / `px-4` | Container side padding (mobile); inter-card gap on ≥sm |
 | lg | 24px | `py-6` / `gap-6` | Section heading → track spacing; container side padding (sm breakpoint) |
@@ -77,7 +78,7 @@ Declared values (multiples of 4; expressed as Tailwind utilities the executor wi
 
 **Exceptions:**
 - **44px minimum touch target** for the prev/next arrow buttons and any icon-only control (WCAG 2.5.5 / Apple HIG). Buttons render at `h-11 w-11` (44px) min on touch, may visually shrink to `h-9 w-9` on `≥md` pointer-fine where hover is available — but hit area stays ≥44px via padding.
-- VideoCard's existing internal `mt-2` (8px thumb→meta) and `space-y-0.5` (2px between meta lines) are **inherited as-is** — do not alter the existing component's internal rhythm.
+- VideoCard's existing internal spacing (e.g. `mt-2`, `space-y-0.5`) is inherited from the reused component and is **outside Phase 2's spacing contract scope** — do not alter the existing component's internal rhythm.
 - Row track scroll padding: `scroll-padding-inline` equal to the container side padding so keyboard-focused cards don't tuck under the edge fade.
 
 ---
