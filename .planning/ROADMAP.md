@@ -73,7 +73,12 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. Carousels and card links are fully keyboard-navigable (focus visible, arrow/tab traversal works)
   3. Text and interactive UI meet AA color contrast
   4. Video embeds lazy-load so they neither block carousel scroll nor degrade LCP
-**Plans**: TBD
+**Plans**: 5 plans
+  - [ ] 04-01-test-infra-audit-scaffold-PLAN.md — Wave 0: install vitest-axe (pnpm), wire matcher + TS augmentation in vitest-setup-ui.ts, scaffold 04-A11Y-AUDIT.md (QUAL-01/02/03 infra)
+  - [ ] 04-02-muted-token-contrast-sweep-PLAN.md — Add --color-muted token + sweep failing text-neutral-500 → text-muted site-wide (QUAL-02)
+  - [ ] 04-03-skip-link-keyboard-structural-PLAN.md — Global skip link + <main> landmark, scroll-px-4 cleanup, structural axe/keyboard/responsive asserts across suite (QUAL-01, QUAL-02)
+  - [ ] 04-04-watch-embed-resource-hints-PLAN.md — Watch-page preconnect/dns-prefetch for player.vimeo.com + www.youtube.com; verify lazy iframe (QUAL-03)
+  - [ ] 04-05-manual-audit-phase-gate-PLAN.md — Compute canonical contrast ratios, complete + sign off 04-A11Y-AUDIT.md (responsive + keyboard walk), full phase gate (QUAL-01, QUAL-02, QUAL-03)
 
 ### Phase 5: Deploy
 **Goal**: The site is built statically and served live at the custom domain, replacing michellengo.net.
@@ -95,5 +100,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Fork & Foundation | 0/2 | Not started | - |
 | 2. Carousel Home | 0/4 | Not started | - |
 | 3. Watch & Pages | 0/3 | Not started | - |
-| 4. Responsive & Accessibility | 0/TBD | Not started | - |
+| 4. Responsive & Accessibility | 0/5 | Not started | - |
 | 5. Deploy | 0/TBD | Not started | - |
