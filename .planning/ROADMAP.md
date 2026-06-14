@@ -29,7 +29,9 @@ Decimal phases appear between their surrounding integers in numeric order.
   2. `videos.json` loads and is validated by the Zod schema at build; an invalid entry fails the build
   3. Every page renders the top nav, mobile menu, and footer
   4. The app retains _four's stack (SvelteKit 2.59 / Svelte 5 / Tailwind v4 / adapter-static) without component rewrites
-**Plans**: TBD
+**Plans**: 2 plans
+  - [ ] 01-01-fork-identity-datalayer-PLAN.md — Fork _four via curated allowlist, rename identity to michelle-ngo-seven, build + prove Zod data layer (CONT-01)
+  - [ ] 01-02-deploy-rewire-chrome-PLAN.md — Single root-base-path push-to-main deploy workflow; verify global nav/footer chrome on every page (PAGE-05)
 
 ### Phase 2: Carousel Home
 **Goal**: The front page presents Michelle's work as horizontal, scrollable carousel rows grouped by category — the project's signature experience.
@@ -83,7 +85,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Fork & Foundation | 0/TBD | Not started | - |
+| 1. Fork & Foundation | 0/2 | Not started | - |
 | 2. Carousel Home | 0/TBD | Not started | - |
 | 3. Watch & Pages | 0/TBD | Not started | - |
 | 4. Responsive & Accessibility | 0/TBD | Not started | - |
