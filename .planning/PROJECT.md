@@ -17,14 +17,14 @@ The front page must present Michelle's body of work as an immediately browsable,
 - ✓ Clean fork of `_four` running as `_seven` on the same stack (SvelteKit 2.59 / Svelte 5 / Tailwind v4 / adapter-static); `pnpm build` green, 168 tests pass — Phase 1
 - ✓ Front page renders work as horizontal carousel rows grouped by category, PBS pinned first (HOME-01, CONT-02) — Phase 2
 - ✓ Each carousel row scrolls horizontally with snap + arrow paging + edge fades; each card shows poster/title/category (HOME-02..05) — Phase 2
+- ✓ Clicking a card opens a source-agnostic, lazy-loaded watch page with title/metadata (CONT-03) — Phase 3
+- ✓ About / Bio page with cinematic title band, verbatim bio + Person JSON-LD (PAGE-01) — Phase 3
+- ✓ Work page — full 56-card catalog with on-page category-chip filter + URL sync (PAGE-02) — Phase 3
+- ✓ Press page — network-grouped credits with hover-preloaded watch links (PAGE-03) — Phase 3
+- ✓ Contact page — info-only cinematic band, no form (PAGE-04) — Phase 3
 
 ### Active
 
-- [ ] Clicking a card opens the video (dedicated watch page reused from _four's `/watch/[id]`)
-- [ ] About / Bio page
-- [ ] Work page — full browsable catalog (grid + category filter) beyond the home carousels
-- [ ] Press page — press mentions / features / credits
-- [ ] Contact page
 - [ ] Responsive, accessible (keyboard-navigable carousels, AA contrast)
 - [ ] Deploys to GitHub Pages at custom domain `michellengo.net` (CNAME, root base path)
 
@@ -60,7 +60,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 | Local branch `master` ≠ deploy trigger `main` | Deploy workflow triggers on `main`; align branch/remote default before Phase 5 cutover | — Pending (Phase 5) |
 | Reuse existing `videos.json` | Catalog already curated across siblings; fastest path to content | — Pending |
 | YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | ✓ Good — carousel-first home shipped, prerenders all 8 rows PBS-first, 0 iframes (Phase 2) |
-| Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | — Pending |
+| Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | ✓ Done — shared `PageTitleBand`, /work category-chip filter, watch page verified (Phase 3) |
 | Custom domain `michellengo.net` via CNAME | It is directly replacing that live site | — Pending |
 
 ## Evolution
@@ -81,4 +81,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-14 after Phase 2 (Carousel Home) complete*
+*Last updated: 2026-06-14 after Phase 3 (Watch & Pages) complete*
