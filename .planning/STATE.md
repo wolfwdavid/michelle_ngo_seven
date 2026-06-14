@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 02-02-PLAN.md (loader grouping)
-last_updated: "2026-06-14T20:09:57.792Z"
+stopped_at: Completed 02-01-PLAN.md (Wave 0 tests)
+last_updated: "2026-06-14T20:14:35.805Z"
 progress:
   total_phases: 5
   completed_phases: 1
   total_plans: 6
-  completed_plans: 3
+  completed_plans: 4
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-06-14)
 ## Current Position
 
 Phase: 02 (carousel-home) — EXECUTING
-Plan: 1 of 4
+Plan: 2 of 4
 
 ## Performance Metrics
 
@@ -49,6 +49,7 @@ Plan: 1 of 4
 | Phase 01 P01 | 3 | 3 tasks | 88 files |
 | Phase 01 P02 | 2 min | 2 tasks | 2 files |
 | Phase 02 P02 | 4 | 1 tasks | 1 files |
+| Phase 02 P01 | 10 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -65,6 +66,7 @@ Recent decisions affecting current work:
 - [Phase 01]: Curated allowlist copy preserved _seven's own .git/.planning/CLAUDE.md; excluded generated dirs
 - [Phase 01]: Single push-to-main deploy workflow (BASE_PATH='' apex root); dropped _four subpath staging
 - [Phase 02]: Home loader returns PBS-first grouped { category, videos }[] rows (no new data-layer helper)
+- [Phase 02]: Renamed home loader test +page.test.ts -> page.test.ts: + prefix is SvelteKit-reserved and aborts svelte-kit sync/build
 
 ### Pending Todos
 
@@ -80,6 +82,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-14T20:09:36.356Z
-Stopped at: Completed 02-02-PLAN.md (loader grouping)
+Last session: 2026-06-14T20:14:07.572Z
+Stopped at: Completed 02-01-PLAN.md (Wave 0 tests)
 Resume file: None

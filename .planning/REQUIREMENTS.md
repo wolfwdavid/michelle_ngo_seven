@@ -10,10 +10,10 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Home (Carousel)
 
 - [x] **HOME-01**: Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
-- [ ] **HOME-02**: Each carousel row scrolls horizontally via pointer drag/wheel and keyboard, with overflow affordances (arrows/gradient edges)
-- [ ] **HOME-03**: Each carousel card shows poster/thumbnail, title, and category tag
-- [ ] **HOME-04**: Clicking a carousel card opens the video on its watch page (`/watch/[id]`)
-- [ ] **HOME-05**: Home has a hero/intro area above the carousels establishing Michelle's filmmaker identity
+- [x] **HOME-02**: Each carousel row scrolls horizontally via pointer drag/wheel and keyboard, with overflow affordances (arrows/gradient edges)
+- [x] **HOME-03**: Each carousel card shows poster/thumbnail, title, and category tag
+- [x] **HOME-04**: Clicking a carousel card opens the video on its watch page (`/watch/[id]`)
+- [x] **HOME-05**: Home has a hero/intro area above the carousels establishing Michelle's filmmaker identity
 
 ### Content (Catalog & Playback)
 
@@ -74,10 +74,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | Requirement | Phase | Status |
 |-------------|-------|--------|
 | HOME-01 | Phase 2 | Complete |
-| HOME-02 | Phase 2 | Pending |
-| HOME-03 | Phase 2 | Pending |
-| HOME-04 | Phase 2 | Pending |
-| HOME-05 | Phase 2 | Pending |
+| HOME-02 | Phase 2 | Complete |
+| HOME-03 | Phase 2 | Complete |
+| HOME-04 | Phase 2 | Complete |
+| HOME-05 | Phase 2 | Complete |
 | CONT-01 | Phase 1 | Complete |
 | CONT-02 | Phase 2 | Complete |
 | CONT-03 | Phase 3 | Pending |
