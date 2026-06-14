@@ -2,6 +2,10 @@
   Phase 1 chrome: app.css import + noindex meta (D-11; stays through Phase 6 per Pitfall 9).
   Phase 3 addition: top nav above every route (D-39).
   Phase 6 addition: site-wide Footer below the routed page content (D-04).
+  Phase 4 addition (D-05): ONE global "Skip to main content" link as the FIRST focusable
+    element (before <TopNav />) + a <main id="main"> landmark wrapping {@render children()}
+    — the skip target (previously absent) and an axe landmark/region win. Reuses the EXACT
+    shared focus-ring string; visually-hidden-until-focus via Tailwind sr-only/focus:not-sr-only.
 -->
 <script lang="ts">
   import '../app.css';
@@ -35,8 +39,19 @@
   <meta name="twitter:image" content="https://michellengo.net{base}/og-image.jpg" />
 </svelte:head>
 
+<a
+  href="#main"
+  class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50
+         focus:rounded focus:bg-white focus:px-4 focus:py-2 focus:text-neutral-950
+         focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+>
+  Skip to main content
+</a>
+
 <TopNav />
 
-{@render children()}
+<main id="main">
+  {@render children()}
+</main>
 
 <Footer />

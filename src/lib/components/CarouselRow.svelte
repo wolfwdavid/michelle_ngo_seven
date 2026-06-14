@@ -19,6 +19,10 @@
   Anti-patterns avoided: no dynamic `text-cat-${slug}` (use categoryAccent),
   no embed/iframe, no onwheel/preventDefault, no roving-tabindex, no ReelStage borrow,
   no DOM at module/top-of-script scope.
+
+  Phase 4 (02-UI-REVIEW cleanup): the track's arbitrary scroll-padding value is replaced
+  by the scale utility `scroll-px-4` (identical 16px logical scroll padding; matches
+  CategoryChips.svelte's existing `scroll-px-4`). Behavior unchanged.
 -->
 <script lang="ts">
   import type { Category, Video } from '$lib/data';
@@ -147,7 +151,7 @@
       bind:this={track}
       onscroll={measure}
       role="list"
-      class="flex gap-2 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none [scroll-padding-inline:1rem] motion-reduce:scroll-auto"
+      class="flex gap-2 sm:gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-none scroll-px-4 motion-reduce:scroll-auto"
     >
       {#each videos as video, idx (video.id)}
         <!-- VideoCard IS the <li>; pass snap/width via its additive class prop (Pitfall 3). -->
