@@ -9,7 +9,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Home (Carousel)
 
-- [ ] **HOME-01**: Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
+- [x] **HOME-01**: Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
 - [ ] **HOME-02**: Each carousel row scrolls horizontally via pointer drag/wheel and keyboard, with overflow affordances (arrows/gradient edges)
 - [ ] **HOME-03**: Each carousel card shows poster/thumbnail, title, and category tag
 - [ ] **HOME-04**: Clicking a carousel card opens the video on its watch page (`/watch/[id]`)
@@ -18,7 +18,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Content (Catalog & Playback)
 
 - [x] **CONT-01**: Video catalog sourced from the curated `videos.json` (Vimeo + YouTube embeds, 8 categories), validated by a Zod schema at build
-- [ ] **CONT-02**: Videos are grouped by category to populate both the home carousel rows and the Work page
+- [x] **CONT-02**: Videos are grouped by category to populate both the home carousel rows and the Work page
 - [ ] **CONT-03**: Watch page embeds the correct Vimeo/YouTube player for the selected video with title and metadata
 
 ### Pages
@@ -73,13 +73,13 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HOME-01 | Phase 2 | Pending |
+| HOME-01 | Phase 2 | Complete |
 | HOME-02 | Phase 2 | Pending |
 | HOME-03 | Phase 2 | Pending |
 | HOME-04 | Phase 2 | Pending |
 | HOME-05 | Phase 2 | Pending |
 | CONT-01 | Phase 1 | Complete |
-| CONT-02 | Phase 2 | Pending |
+| CONT-02 | Phase 2 | Complete |
 | CONT-03 | Phase 3 | Pending |
 | PAGE-01 | Phase 3 | Pending |
 | PAGE-02 | Phase 3 | Pending |
