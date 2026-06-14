@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 01-01-PLAN.md
-last_updated: "2026-06-14T17:51:07.321Z"
+stopped_at: Completed 01-02-deploy-rewire-chrome-PLAN.md
+last_updated: "2026-06-14T17:56:34.368Z"
 progress:
   total_phases: 5
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 2
-  completed_plans: 1
+  completed_plans: 2
 ---
 
 # Project State
@@ -47,6 +47,7 @@ Plan: 2 of 2
 
 *Updated after each plan completion*
 | Phase 01 P01 | 3 | 3 tasks | 88 files |
+| Phase 01 P02 | 2 min | 2 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -61,6 +62,7 @@ Recent decisions affecting current work:
 - Custom domain `michellengo.net` via CNAME (directly replacing the live site)
 - [Phase 01]: Standardized fork install on pnpm (frozen pnpm-lock.yaml + engine-strict), not npm
 - [Phase 01]: Curated allowlist copy preserved _seven's own .git/.planning/CLAUDE.md; excluded generated dirs
+- [Phase 01]: Single push-to-main deploy workflow (BASE_PATH='' apex root); dropped _four subpath staging
 
 ### Pending Todos
 
@@ -76,6 +78,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-14T17:50:56.139Z
-Stopped at: Completed 01-01-PLAN.md
+Last session: 2026-06-14T17:56:34.361Z
+Stopped at: Completed 01-02-deploy-rewire-chrome-PLAN.md
 Resume file: None

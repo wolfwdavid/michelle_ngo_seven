@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The app retains _four's stack (SvelteKit 2.59 / Svelte 5 / Tailwind v4 / adapter-static) without component rewrites
 **Plans**: 2 plans
   - [x] 01-01-fork-identity-datalayer-PLAN.md — Fork _four via curated allowlist, rename identity to michelle-ngo-seven, build + prove Zod data layer (CONT-01)
-  - [ ] 01-02-deploy-rewire-chrome-PLAN.md — Single root-base-path push-to-main deploy workflow; verify global nav/footer chrome on every page (PAGE-05)
+  - [x] 01-02-deploy-rewire-chrome-PLAN.md — Single root-base-path push-to-main deploy workflow; verify global nav/footer chrome on every page (PAGE-05)
 
 ### Phase 2: Carousel Home
 **Goal**: The front page presents Michelle's work as horizontal, scrollable carousel rows grouped by category — the project's signature experience.
