@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 03-02-PLAN.md
-last_updated: "2026-06-14T22:10:14.458Z"
+stopped_at: Completed 03-01-PLAN.md (work-category-filter)
+last_updated: "2026-06-14T22:22:14.278Z"
 progress:
   total_phases: 5
-  completed_phases: 2
+  completed_phases: 3
   total_plans: 9
-  completed_plans: 8
+  completed_plans: 9
 ---
 
 # Project State
@@ -54,6 +54,7 @@ Plan: 3 of 3
 | Phase 02 P04 | 4 | 2 tasks | 1 files |
 | Phase 03 P03 | 4 | 1 tasks | 1 files |
 | Phase 03 P02 | 7 | 2 tasks | 8 files |
+| Phase 03 P01 | 21 | 2 tasks | 4 files |
 
 ## Accumulated Context
 
@@ -78,6 +79,7 @@ Recent decisions affecting current work:
 - [Phase 03]: [Phase 03]: CONT-03 guarded verify-only — asserted watch iframe src===video.embed exact (source-agnostic Vimeo/YouTube), loading=lazy, no +page.svelte change (D-08)
 - [Phase 03]: Accent rule kept neutral bg-white/20 (UI default), not per-page tinted — consistent chrome, not a category signal
 - [Phase 03]: PageTitleBand is title-only; each page keeps its own narrow reading column (About/Contact max-w-2xl, Press max-w-3xl) so D-07 narrow-body contract holds
+- [Phase 03]: Restore /work filter via afterNavigate + browser-guarded url.searchParams (prerender-safe, no click clobber) instead of a page.url $effect
 
 ### Pending Todos
 
@@ -93,6 +95,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-14T22:09:56.126Z
-Stopped at: Completed 03-02-PLAN.md
+Last session: 2026-06-14T22:22:14.105Z
+Stopped at: Completed 03-01-PLAN.md (work-category-filter)
 Resume file: None

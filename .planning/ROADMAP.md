@@ -60,7 +60,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. The Press page lists press mentions, features, and credits
   5. The Contact page presents contact info / a contact form
 **Plans**: 3 plans
-  - [ ] 03-01-work-category-filter-PLAN.md — Work page client-side category-chip filter, ?category URL sync, single prerendered page (PAGE-02)
+  - [x] 03-01-work-category-filter-PLAN.md — Work page client-side category-chip filter, ?category URL sync, single prerendered page (PAGE-02)
   - [x] 03-02-cinematic-title-bands-PLAN.md — Shared cinematic title band restyle for About/Press/Contact within existing tokens (PAGE-01, PAGE-03, PAGE-04)
   - [x] 03-03-watch-verify-PLAN.md — Verify CONT-03 watch embed (source-agnostic iframe, lazy, title/metadata) via explicit tests, no rebuild (CONT-03)
 
