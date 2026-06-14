@@ -59,7 +59,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   3. The About page presents Michelle's background and bio
   4. The Press page lists press mentions, features, and credits
   5. The Contact page presents contact info / a contact form
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 03-01-work-category-filter-PLAN.md — Work page client-side category-chip filter, ?category URL sync, single prerendered page (PAGE-02)
+  - [ ] 03-02-cinematic-title-bands-PLAN.md — Shared cinematic title band restyle for About/Press/Contact within existing tokens (PAGE-01, PAGE-03, PAGE-04)
+  - [ ] 03-03-watch-verify-PLAN.md — Verify CONT-03 watch embed (source-agnostic iframe, lazy, title/metadata) via explicit tests, no rebuild (CONT-03)
 
 ### Phase 4: Responsive & Accessibility
 **Goal**: The site is comfortable and usable on any screen and meets accessibility baselines, without harming load performance.
@@ -91,6 +94,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Fork & Foundation | 0/2 | Not started | - |
 | 2. Carousel Home | 0/4 | Not started | - |
-| 3. Watch & Pages | 0/TBD | Not started | - |
+| 3. Watch & Pages | 0/3 | Not started | - |
 | 4. Responsive & Accessibility | 0/TBD | Not started | - |
 | 5. Deploy | 0/TBD | Not started | - |
