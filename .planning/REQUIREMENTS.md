@@ -19,7 +19,7 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [x] **CONT-01**: Video catalog sourced from the curated `videos.json` (Vimeo + YouTube embeds, 8 categories), validated by a Zod schema at build
 - [x] **CONT-02**: Videos are grouped by category to populate both the home carousel rows and the Work page
-- [ ] **CONT-03**: Watch page embeds the correct Vimeo/YouTube player for the selected video with title and metadata
+- [x] **CONT-03**: Watch page embeds the correct Vimeo/YouTube player for the selected video with title and metadata
 
 ### Pages
 
@@ -80,7 +80,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | HOME-05 | Phase 2 | Complete |
 | CONT-01 | Phase 1 | Complete |
 | CONT-02 | Phase 2 | Complete |
-| CONT-03 | Phase 3 | Pending |
+| CONT-03 | Phase 3 | Complete |
 | PAGE-01 | Phase 3 | Pending |
 | PAGE-02 | Phase 3 | Pending |
 | PAGE-03 | Phase 3 | Pending |
