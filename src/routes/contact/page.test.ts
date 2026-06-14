@@ -56,4 +56,15 @@ describe('/contact — CONT-01 / D-37 composition', () => {
     const form = host.querySelector('form');
     expect(form).toBeNull();
   });
+
+  it('renders the cinematic title band: h1 inside <header>, exactly one accent rule (Phase 3 D-05/D-06)', () => {
+    component = mount(Page, { target: makeHost(), props: {} });
+    const bandH1 = host.querySelector('header h1');
+    expect(bandH1).not.toBeNull();
+    expect(bandH1?.textContent?.trim()).toBe('Contact');
+    const rules = Array.from(host.querySelectorAll('div')).filter(
+      (d) => d.className.includes('w-12') && d.className.includes('h-0.5')
+    );
+    expect(rules.length).toBe(1);
+  });
 });

@@ -1,21 +1,28 @@
 <!--
-  Phase 6 ABT-01 / ABT-02 / CONT-02: /about page.
+  _seven Phase 3 PAGE-01 (D-05/D-06): /about page.
 
-  Decisions implemented:
+  Phase 3 restyle: the editorial header is now rendered through the shared
+  <PageTitleBand /> (cinematic title band — large uppercase h1 over generous
+  dark space + subtle accent rule, no imagery, no new tokens / UI-12). The
+  narrow reading column (max-w-2xl), verbatim bio, ContactBlock, and Person
+  JSON-LD are all preserved unchanged.
+
+  Inherited decisions (still in force):
     D-17 — first-person voice ("I'm ...", "I make ...")
     D-18 — punchy ~100-word bio (one paragraph)
     D-19 — bio approved verbatim at plan time (PLAN.md <approved>...</approved>)
     D-20 — no headshot, no Resume/CV download, no legacy disciplines
     D-21 — container max-w-2xl mx-auto px-4 sm:px-6 lg:px-8
-    D-22 — composition: h1 / bio paragraph / <ContactBlock />
+    D-22 — composition: title band / bio paragraph / <ContactBlock />
 
   The approved bio paragraph is copied VERBATIM from the PLAN.md
-  <approved>...</approved> element (Phase 5 D-11 pattern). Do NOT
-  rewrite, summarize, or paraphrase. If a future content edit is
-  needed, update the PLAN.md approval and re-paste the text here.
+  <approved>...</approved> element. Do NOT rewrite, summarize, or paraphrase.
+  If a future content edit is needed, update the PLAN.md approval and re-paste
+  the text here.
 -->
 <script lang="ts">
   import ContactBlock from '$lib/components/ContactBlock.svelte';
+  import PageTitleBand from '$lib/components/PageTitleBand.svelte';
 
   // Phase 7 Plan 07-02 D-15 Person JSON-LD sameAs values. MUST match the literals in
   // src/lib/components/ContactBlock.svelte (single source of truth for the visible
@@ -55,7 +62,7 @@
 </svelte:head>
 
 <main class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
-  <h1 class="text-3xl md:text-4xl font-bold uppercase tracking-wider">About</h1>
+  <PageTitleBand title="About" />
 
   <p class="mt-8 text-base md:text-lg leading-relaxed text-neutral-200">
     <!-- BEGIN approved bio (D-19) — copied VERBATIM from PLAN.md <approved>...</approved> -->
