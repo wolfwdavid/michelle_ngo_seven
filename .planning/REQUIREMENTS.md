@@ -31,9 +31,9 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Quality
 
-- [ ] **QUAL-01**: Responsive layouts (mobile → desktop) for the home carousels and all pages
-- [ ] **QUAL-02**: Carousels are keyboard-navigable and the UI meets AA color contrast
-- [ ] **QUAL-03**: Video embeds lazy-load and do not block carousel scroll or harm LCP
+- [x] **QUAL-01**: Responsive layouts (mobile → desktop) for the home carousels and all pages
+- [x] **QUAL-02**: Carousels are keyboard-navigable and the UI meets AA color contrast
+- [x] **QUAL-03**: Video embeds lazy-load and do not block carousel scroll or harm LCP
 
 ### Deploy
 
@@ -86,9 +86,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PAGE-03 | Phase 3 | Complete |
 | PAGE-04 | Phase 3 | Complete |
 | PAGE-05 | Phase 1 | Complete |
-| QUAL-01 | Phase 4 | Pending |
-| QUAL-02 | Phase 4 | Pending |
-| QUAL-03 | Phase 4 | Pending |
+| QUAL-01 | Phase 4 | Complete |
+| QUAL-02 | Phase 4 | Complete |
+| QUAL-03 | Phase 4 | Complete |
 | DEPL-01 | Phase 5 | Pending |
 | DEPL-02 | Phase 5 | Pending |
 | DEPL-03 | Phase 5 | Pending |
