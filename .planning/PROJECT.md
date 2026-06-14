@@ -15,11 +15,11 @@ The front page must present Michelle's body of work as an immediately browsable,
 - ✓ Video catalog loads through a Zod-validated data layer; an invalid `videos.json` entry fails the build (CONT-01) — Phase 1
 - ✓ Global navigation (top nav + mobile menu) and footer render on every page (PAGE-05) — Phase 1
 - ✓ Clean fork of `_four` running as `_seven` on the same stack (SvelteKit 2.59 / Svelte 5 / Tailwind v4 / adapter-static); `pnpm build` green, 168 tests pass — Phase 1
+- ✓ Front page renders work as horizontal carousel rows grouped by category, PBS pinned first (HOME-01, CONT-02) — Phase 2
+- ✓ Each carousel row scrolls horizontally with snap + arrow paging + edge fades; each card shows poster/title/category (HOME-02..05) — Phase 2
 
 ### Active
 
-- [ ] Front page renders work as horizontal carousel rows grouped by category (YouTube home style)
-- [ ] Each carousel row scrolls horizontally; each card shows poster/thumbnail, title, and category
 - [ ] Clicking a card opens the video (dedicated watch page reused from _four's `/watch/[id]`)
 - [ ] About / Bio page
 - [ ] Work page — full browsable catalog (grid + category filter) beyond the home carousels
@@ -59,7 +59,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 | Use pnpm 11.0.9 (not npm) | `_four` pins pnpm + engine-strict; roadmap's "npm install" wording was loose | ✓ Good (Phase 1) |
 | Local branch `master` ≠ deploy trigger `main` | Deploy workflow triggers on `main`; align branch/remote default before Phase 5 cutover | — Pending (Phase 5) |
 | Reuse existing `videos.json` | Catalog already curated across siblings; fastest path to content | — Pending |
-| YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | — Pending |
+| YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | ✓ Good — carousel-first home shipped, prerenders all 8 rows PBS-first, 0 iframes (Phase 2) |
 | Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | — Pending |
 | Custom domain `michellengo.net` via CNAME | It is directly replacing that live site | — Pending |
 
@@ -81,4 +81,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-14 after Phase 1 (Fork & Foundation) complete*
+*Last updated: 2026-06-14 after Phase 2 (Carousel Home) complete*
