@@ -13,6 +13,7 @@ vi.mock('$app/state', () => ({ page: mockPagePress }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import Page from './+page.svelte';
 
 async function callLoad(): Promise<PageData> {
@@ -123,5 +124,16 @@ describe('/press render — D-12, D-13, D-14, D-15, D-16', () => {
       (d) => d.className.includes('w-12') && d.className.includes('h-0.5')
     );
     expect(rules.length).toBe(1);
+  });
+
+  // Phase 4 (Plan 04-03) — structural a11y (QUAL-02). axe STRUCTURE only;
+  // contrast proven by the computed table + --color-muted, not jsdom (Pitfall 1).
+  it('has no structural a11y violations (axe; contrast proven elsewhere)', async () => {
+    const data = await callLoad();
+    component = mount(Page, { target: makeHost(), props: { data } });
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
   });
 });

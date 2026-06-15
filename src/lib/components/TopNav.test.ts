@@ -20,6 +20,7 @@ vi.mock('$app/state', () => ({ page: mockPage }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { flushSync, mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import TopNav from './TopNav.svelte';
 import { getCategoriesInDisplayOrder } from '$lib/data';
 
@@ -82,6 +83,22 @@ describe('TopNav — NAV-01 baseline rendering (D-39, D-40)', () => {
       (a) => a.textContent?.trim() === 'Reel'
     );
     expect(reelLink?.getAttribute('href')).toBe('/work/reel');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 4 (Plan 04-03) — structural a11y (QUAL-02). STRUCTURE only here (nav
+// landmark, link accessible names) — never color: this file is independent of
+// Plan 04-02's TopNav.svelte color edits. axe color-contrast does not run under
+// jsdom (RESEARCH §Pitfall 1); contrast is proven by the computed table.
+// ---------------------------------------------------------------------------
+describe('TopNav — QUAL-02 structural a11y (axe)', () => {
+  it('has no structural a11y violations (nav landmark, link names; contrast proven elsewhere)', async () => {
+    component = mount(TopNav, { target: makeHost(), props: {} });
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
   });
 });
 

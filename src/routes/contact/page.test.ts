@@ -10,6 +10,7 @@ vi.mock('$app/state', () => ({ page: mockPageContact }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import Page from './+page.svelte';
 
 let host: HTMLElement;
@@ -66,5 +67,15 @@ describe('/contact — CONT-01 / D-37 composition', () => {
       (d) => d.className.includes('w-12') && d.className.includes('h-0.5')
     );
     expect(rules.length).toBe(1);
+  });
+
+  // Phase 4 (Plan 04-03) — structural a11y (QUAL-02). axe STRUCTURE only;
+  // contrast proven by the computed table + --color-muted, not jsdom (Pitfall 1).
+  it('has no structural a11y violations (axe; contrast proven elsewhere)', async () => {
+    component = mount(Page, { target: makeHost(), props: {} });
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
   });
 });

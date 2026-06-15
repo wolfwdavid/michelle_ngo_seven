@@ -1,6 +1,24 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { load } from './+page';
 import { getByCategory, getCategoriesInDisplayOrder, type Video } from '$lib/data';
+
+// Phase 4 (Plan 04-03): the mount-based axe assertion needs $app/paths (VideoCard
+// reads `base`) and $app/state (HeroPoster/TopNav-adjacent rune reads). Mock both so
+// the home page mounts hermetically. The global IntersectionObserver stub
+// (vitest-setup-ui.ts) covers HeroPoster's sentinel observer.
+const { mockPage } = vi.hoisted(() => ({
+  mockPage: {
+    url: new URL('http://localhost/'),
+    route: { id: '/' as string | null },
+  },
+}));
+vi.mock('$app/state', () => ({ page: mockPage }));
+vi.mock('$app/paths', () => ({ base: '' }));
+
+import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
+import Page from './+page.svelte';
+import type { PageData } from './$types';
 
 // ---------------------------------------------------------------------------
 // Phase 2 Wave 0 (TDD/Nyquist): home loader contract for CONT-02 / HOME-01.
@@ -79,5 +97,36 @@ describe('/+page.ts load — CONT-02 / HOME-01 row ordering (UI-02/UI-03)', () =
     const pbsRow = rows.find((r) => r.category === 'PBS American Portrait');
     expect(pbsRow).toBeDefined();
     expect(pbsRow!.videos.length).toBe(getByCategory('PBS American Portrait').length);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 4 (Plan 04-03) — structural a11y (QUAL-02) on the mounted home page with
+// its real loader data. axe proves STRUCTURE only (roles/names/landmarks/list
+// semantics) — color-contrast does NOT run under jsdom (RESEARCH §Pitfall 1).
+// ---------------------------------------------------------------------------
+describe('/ home route — QUAL-02 structural a11y (axe)', () => {
+  let host: HTMLElement;
+  let component: ReturnType<typeof mount> | undefined;
+
+  afterEach(() => {
+    if (component) {
+      unmount(component);
+      component = undefined;
+    }
+    host?.remove();
+  });
+
+  it('mounted home page has no structural a11y violations (contrast proven elsewhere)', async () => {
+    // callLoad narrows category to `string`; Page's PageData wants the Category union.
+    // The runtime shape is identical — cast for the mount prop (same idiom as work/page.test.ts).
+    const data = (await callLoad()) as unknown as PageData;
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    component = mount(Page, { target: host, props: { data } });
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
   });
 });

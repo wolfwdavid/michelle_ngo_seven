@@ -21,6 +21,7 @@ vi.mock('$app/environment', () => ({ browser: true }));
 vi.mock('$app/navigation', () => ({ replaceState: vi.fn(), afterNavigate: vi.fn() }));
 
 import { flushSync, mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import { replaceState } from '$app/navigation';
 import type { Video } from '$lib/data';
 import Page from './+page.svelte';
@@ -169,5 +170,19 @@ describe('/work — PAGE-02 category filter (mount)', () => {
       b.textContent?.includes("Browse all of Michelle's work")
     );
     expect(clear, 'clear-filter control not found').toBeDefined();
+  });
+
+  // -------------------------------------------------------------------------
+  // Phase 4 (Plan 04-03) — structural a11y (QUAL-02) on the mounted /work page
+  // (chip filter + card grid). axe proves STRUCTURE only; contrast proven elsewhere.
+  // -------------------------------------------------------------------------
+  it('Test F (axe): mounted /work page has no structural a11y violations', async () => {
+    const data = await callLoad({} as Parameters<typeof load>[0]);
+    component = mount(Page, { target: makeHost(), props: { data } });
+    flushSync();
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
   });
 });

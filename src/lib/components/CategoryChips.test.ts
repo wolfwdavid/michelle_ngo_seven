@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import CategoryChips from './CategoryChips.svelte';
 import { getCategoriesInDisplayOrder, categoryToSlug, type Category } from '$lib/data';
 import { categoryAccent } from './categoryAccent';
@@ -115,5 +116,50 @@ describe('CategoryChips — active marker (UI-09: not color-only)', () => {
       expect(typeof categoryToSlug(cat)).toBe('string');
       expect(categoryToSlug(cat).length).toBeGreaterThan(0);
     }
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 4 (Plan 04-03) — structural a11y (QUAL-02) + responsive-class proxy
+// (QUAL-01) for the /work chip filter row (D-06). axe proves STRUCTURE only —
+// contrast is proven by the computed table + --color-muted, not jsdom (Pitfall 1).
+// ---------------------------------------------------------------------------
+describe('CategoryChips — QUAL-02 structural a11y (axe) + focus ring', () => {
+  it('has no structural a11y violations (axe; contrast proven elsewhere)', async () => {
+    component = mount(CategoryChips, {
+      target: makeHost(),
+      props: { selected: null, onselect: () => {} },
+    });
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('every chip carries the shared focus-ring class (visible focus, no second style)', () => {
+    component = mount(CategoryChips, {
+      target: makeHost(),
+      props: { selected: null, onselect: () => {} },
+    });
+    for (const btn of chipButtons()) {
+      const cls = btn.className;
+      expect(cls).toContain('focus-visible:ring-2');
+      expect(cls).toContain('focus-visible:ring-white');
+      expect(cls).toContain('focus-visible:ring-offset-2');
+      expect(cls).toContain('focus-visible:ring-offset-neutral-950');
+    }
+  });
+});
+
+describe('CategoryChips — QUAL-01 responsive chip-row proxy (class presence)', () => {
+  it('the chip <ul> uses overflow-x-auto + scroll-px-4 (scroll, no overflow on narrow screens)', () => {
+    component = mount(CategoryChips, {
+      target: makeHost(),
+      props: { selected: null, onselect: () => {} },
+    });
+    const ul = host.querySelector('nav ul');
+    expect(ul).not.toBeNull();
+    expect(ul?.className).toContain('overflow-x-auto');
+    expect(ul?.className).toContain('scroll-px-4');
   });
 });

@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import CarouselRow from './CarouselRow.svelte';
 import { getByCategory, categoryToSlug, type Category, type Video } from '$lib/data';
 
@@ -144,5 +145,58 @@ describe('CarouselRow — QUAL-02 keyboard affordance (designed)', () => {
     ) as HTMLButtonElement | null;
     expect(left?.tagName).toBe('BUTTON');
     expect(left?.getAttribute('type')).toBe('button');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 4 (Plan 04-03) — structural a11y (QUAL-02) + responsive-class proxy
+// (QUAL-01). axe proves STRUCTURE only — color-contrast does NOT run under jsdom
+// (RESEARCH §Pitfall 1); contrast is proven by the computed table + --color-muted.
+// ---------------------------------------------------------------------------
+describe('CarouselRow — QUAL-02 structural a11y (axe) + focus ring', () => {
+  it('has no structural a11y violations (axe; contrast proven elsewhere)', async () => {
+    mountRow();
+    const results = await axe(host, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    expect(results).toHaveNoViolations();
+  });
+
+  it('each card <a> carries the shared focus-ring class (visible focus, no second style)', () => {
+    mountRow();
+    const cardLinks = Array.from(host.querySelectorAll('a[href*="/watch/"]'));
+    expect(cardLinks.length).toBeGreaterThan(0);
+    for (const a of cardLinks) {
+      const cls = a.className;
+      expect(cls).toContain('focus-visible:ring-2');
+      expect(cls).toContain('focus-visible:ring-white');
+      expect(cls).toContain('focus-visible:ring-offset-2');
+      expect(cls).toContain('focus-visible:ring-offset-neutral-950');
+    }
+  });
+});
+
+describe('CarouselRow — QUAL-01 responsive card-width proxy (class presence)', () => {
+  it('cards carry the responsive width classes w-[70vw] sm:w-64 md:w-72 lg:w-80', () => {
+    mountRow();
+    // VideoCard IS the <li>; the width classes are passed via its additive class prop,
+    // landing on the card's root <li>. Assert on the snap track items.
+    const ul = host.querySelector('ul[role="list"]');
+    const items = Array.from(ul?.children ?? []);
+    expect(items.length).toBeGreaterThan(0);
+    for (const li of items) {
+      const cls = (li as HTMLElement).className;
+      expect(cls).toContain('w-[70vw]');
+      expect(cls).toContain('sm:w-64');
+      expect(cls).toContain('md:w-72');
+      expect(cls).toContain('lg:w-80');
+    }
+  });
+
+  it('track uses scroll-px-4 (scale utility) — no arbitrary scroll-padding value', () => {
+    mountRow();
+    const ul = host.querySelector('ul[role="list"]');
+    expect(ul?.className).toContain('scroll-px-4');
+    expect(ul?.className).not.toContain('scroll-padding-inline');
   });
 });
