@@ -61,16 +61,29 @@ assertions in `*.test.ts` that VERIFY the token is gone. No `className` carries 
 For each route, confirm at each breakpoint: **no horizontal overflow / no clipped content**.
 Record `⬜ pending`, `✅ no overflow`, or the fix applied.
 
+**Class-presence proxies (agent-confirmed from source — the static half of reflow):**
+
+| Surface                | Responsive class (verified in source)                                  | File |
+| ---------------------- | ---------------------------------------------------------------------- | ---- |
+| Carousel cards         | `snap-start shrink-0 w-[70vw] sm:w-64 md:w-72 lg:w-80`                  | `CarouselRow.svelte:161` |
+| Catalog grids (/work, /work/[cat], /pbs, watch related) | `grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3`        | `work/+page.svelte:97` etc. |
+| /work chip row         | `flex gap-2 sm:gap-4 overflow-x-auto scroll-px-4 [scrollbar-width:none]` | `CategoryChips.svelte:41` |
+| Carousel arrows        | `hidden md:flex` (desktop-only; mobile relies on touch scroll)         | `CarouselRow.svelte:86` |
+| Editorial pages        | `mx-auto max-w-2xl/3xl px-4 sm:px-6 lg:px-8`                           | about/contact/press |
+| Footer                 | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8`                 | `Footer.svelte:39` |
+
+**Visual reflow walk (requires real browser — user checkpoint):**
+
 | Route                       | 375px (mobile) | 768px (tablet) | 1280px (desktop) |
 | --------------------------- | -------------- | -------------- | ---------------- |
-| `/`                         | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/watch/[id]`               | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/work`                     | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/work/[category]`          | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/about`                    | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/press`                    | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/contact`                  | ⬜ pending      | ⬜ pending      | ⬜ pending        |
-| `/pbs-american-portrait`    | ⬜ pending      | ⬜ pending      | ⬜ pending        |
+| `/`                         | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/watch/[id]`               | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/work`                     | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/work/[category]`          | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/about`                    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/press`                    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/contact`                  | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/pbs-american-portrait`    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
 
 ---
 
@@ -79,14 +92,47 @@ Record `⬜ pending`, `✅ no overflow`, or the fix applied.
 Tab from page top. At each stop confirm a **visible white double-ring focus indicator** and
 **logical order**.
 
-- ⬜ skip link is FIRST focusable
-- ⬜ nav links (top nav) reachable in order
-- ⬜ mobile menu (when open) — focus moves into menu, all items reachable
-- ⬜ all 8 carousel rows tab card→card with visible focus
-- ⬜ carousel arrow buttons reachable; disabled-at-extreme buttons removed from tab order
-- ⬜ `/work` category chips reachable + operable, visible focus, `aria-pressed` toggles correctly
-- ⬜ footer links reachable in order
-- ⬜ overall: visible white double-ring + logical order confirmed at every stop
+**Source-confirmed facts (agent — the static half of keyboard operability):**
+
+- ✅ skip link is the FIRST focusable: `a[href="#main"]` is the first DOM element in
+  `+layout.svelte` (before `<TopNav />`), asserted by `layout.test.ts` ("the skip link is
+  the FIRST focusable element").
+- ✅ skip target exists: the layout renders exactly one `<main id="main">` landmark
+  (`layout.test.ts`); route pages use `<div>` wrappers, so no nested `<main>` at runtime
+  (D-05 single-main invariant test added 04-05 — see Documented Exceptions / sign-off note).
+- ✅ shared focus-ring on every interactive control:
+  `focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2
+  focus-visible:ring-offset-neutral-950` — present on skip link (`+layout.svelte:46`),
+  carousel cards (`VideoCard.svelte:51`), carousel arrows (`CarouselRow.svelte:89,111`),
+  category chips (`CategoryChips.svelte:34`), hero CTA (`HeroPoster.svelte:64`).
+- ✅ disabled-at-extreme arrows leave the tab order: `tabindex={atStart||!hasOverflow ? -1 : 0}`
+  + `disabled` + `aria-disabled` (`CarouselRow.svelte:91-93, 113-114`).
+- ✅ `/work` chips are real toggle buttons with `aria-pressed` reflecting selection
+  (`CategoryChips.svelte:45,58`).
+
+**Visible-focus / real-tab walk (requires real browser — user checkpoint):**
+
+- ⬜ skip link visible white pill on first Tab; Enter jumps past nav — pending user walk
+- ⬜ nav links (top nav) reachable in order with visible ring — pending user walk
+- ⬜ mobile menu (when open) — focus moves into menu, all items reachable — pending user walk
+- ⬜ all 8 carousel rows tab card→card with visible focus — pending user walk
+- ⬜ carousel arrow buttons show visible focus; disabled-at-extreme skipped — pending user walk
+- ⬜ `/work` chips visible focus, Space/Enter toggles the filter — pending user walk
+- ⬜ footer links reachable in order — pending user walk
+- ⬜ overall: visible white double-ring + logical order at every stop — pending user walk
+
+---
+
+## LCP Note (QUAL-03)
+
+- The home page renders **0 iframes** (carousel-first composition; Phase 2 decision) — the
+  LCP candidate is the eager PBS-row poster / hero image, not an embed.
+- The watch page keeps its embed **`loading="lazy"`** and warms the connection with static
+  `<link rel="preconnect">` + `dns-prefetch` for Vimeo and YouTube (Plan 04-04, D-10) so the
+  iframe does not block first paint.
+- **Real LCP measurement (Lighthouse / field timing) is deferred to Phase 5** (deploy +
+  perf pass). No Lighthouse run is part of this phase; this phase proves the *structural*
+  pre-conditions for good LCP (no blocking embeds on home, lazy + preconnect on watch).
 
 ---
 
@@ -100,6 +146,27 @@ These are deliberately exempt — listed explicitly, NOT silently skipped.
 | Edge-fade gradients              | `aria-hidden`        | Decorative; not exposed to AT, no contrast requirement.              |
 | Chevron glyphs (arrow icons)     | `aria-hidden`        | Decorative iconography; the button has an accessible name.           |
 | Scroll cue                       | `aria-hidden`        | Decorative affordance; not an interactive/AT-exposed element.        |
+
+---
+
+## Resolved during audit: nested `<main>` landmarks (carried from Plan 04-03)
+
+Plan 04-03 added a layout-level `<main id="main">` wrapping all routed content (the skip
+target). But `/about`, `/contact`, `/press` (and `+error.svelte`) each also rendered their
+own root `<main>`. At production runtime — where the layout co-mounts with the page — this
+produced **nested `<main>` landmarks**, a real `landmark-no-duplicate-main` axe violation
+that the per-route unit tests could not catch because they mount each page in isolation,
+without the layout.
+
+**Fix (04-05, deviation Rule 1 — bug):** the editorial-width wrappers in `about/+page.svelte`,
+`contact/+page.svelte`, `press/+page.svelte`, and `+error.svelte` were changed from `<main>`
+to `<div>`. The layout's `<main id="main">` is now the **single** `<main>` landmark site-wide
+(D-05). The three affected per-route tests were updated to select the wrapper by its
+`max-w-*` class instead of by tag. A new regression guard in `layout.test.ts` enforces the
+invariant two ways: a source scan asserting **no route file renders its own `<main>`**, and a
+co-mount assertion that the layout + a page-like child yields **exactly one `<main>`**.
+
+Verified green after the fix: `pnpm test` 239/239, `pnpm check` 0 errors, `pnpm build` ✔.
 
 ---
 
