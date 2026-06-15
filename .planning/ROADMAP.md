@@ -88,7 +88,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. `npm run build` produces a fully prerendered static site via `@sveltejs/adapter-static`
   2. Pushing to `main` triggers the CI workflow that deploys to GitHub Pages
   3. The site loads at `https://michellengo.net` (CNAME committed, root base path, assets resolve correctly)
-**Plans**: TBD
+**Plans**: 3 plans
+  - [ ] 05-01-verify-static-build-PLAN.md — Verify adapter-static prerendered build + asset-path gate; fix robots.txt to allow indexing (DEPL-01)
+  - [ ] 05-02-repo-branch-pages-PLAN.md — Reconcile master->main, connect existing wolfwdavid/michelle_ngo_seven remote, enable Pages (Actions source), confirm deploy run (DEPL-02)
+  - [ ] 05-03-domain-cutover-PLAN.md — Set Pages cname, user apex DNS cutover + TLS/HTTPS, live https://michellengo.net verification (DEPL-03)
 
 ## Progress
 
@@ -101,4 +104,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Carousel Home | 0/4 | Not started | - |
 | 3. Watch & Pages | 0/3 | Not started | - |
 | 4. Responsive & Accessibility | 0/5 | Not started | - |
-| 5. Deploy | 0/TBD | Not started | - |
+| 5. Deploy | 0/3 | Not started | - |
