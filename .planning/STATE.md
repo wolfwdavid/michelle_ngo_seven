@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-01-PLAN.md
-last_updated: "2026-06-14T23:52:30.130Z"
+stopped_at: Completed 04-02-PLAN.md
+last_updated: "2026-06-15T00:12:09.753Z"
 progress:
   total_phases: 5
   completed_phases: 3
   total_plans: 14
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -24,7 +24,7 @@ See: .planning/PROJECT.md (updated 2026-06-14)
 ## Current Position
 
 Phase: 04 (responsive-accessibility) — EXECUTING
-Plan: 2 of 5
+Plan: 3 of 5
 
 ## Performance Metrics
 
@@ -56,6 +56,7 @@ Plan: 2 of 5
 | Phase 03 P02 | 7 | 2 tasks | 8 files |
 | Phase 03 P01 | 21 | 2 tasks | 4 files |
 | Phase 04 P01 | 5 | 2 tasks | 4 files |
+| Phase 04 P02 | 15 | 2 tasks | 7 files |
 
 ## Accumulated Context
 
@@ -82,6 +83,7 @@ Recent decisions affecting current work:
 - [Phase 03]: PageTitleBand is title-only; each page keeps its own narrow reading column (About/Contact max-w-2xl, Press max-w-3xl) so D-07 narrow-body contract holds
 - [Phase 03]: Restore /work filter via afterNavigate + browser-guarded url.searchParams (prerender-safe, no click clobber) instead of a page.url $effect
 - [Phase 04]: [Phase 04]: vitest-axe registered in existing vitest-setup-ui.ts (single ui-project setup); axe proves STRUCTURE only, contrast proven by computed table not axe (jsdom returns incomplete)
+- [Phase 04]: Single --color-muted oklch(0.72 0 0) ~7.82:1 semantic token replaces the failing text-neutral-500 (~4.0:1) sweep-wide; -400/-300 left untouched (QUAL-02, D-07/D-08)
 
 ### Pending Todos
 
@@ -97,6 +99,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-14T23:52:11.200Z
-Stopped at: Completed 04-01-PLAN.md
+Last session: 2026-06-15T00:11:51.709Z
+Stopped at: Completed 04-02-PLAN.md
 Resume file: None

@@ -75,7 +75,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   4. Video embeds lazy-load so they neither block carousel scroll nor degrade LCP
 **Plans**: 5 plans
   - [x] 04-01-test-infra-audit-scaffold-PLAN.md — Wave 0: install vitest-axe (pnpm), wire matcher + TS augmentation in vitest-setup-ui.ts, scaffold 04-A11Y-AUDIT.md (QUAL-01/02/03 infra)
-  - [ ] 04-02-muted-token-contrast-sweep-PLAN.md — Add --color-muted token + sweep failing text-neutral-500 → text-muted site-wide (QUAL-02)
+  - [x] 04-02-muted-token-contrast-sweep-PLAN.md — Add --color-muted token + sweep failing text-neutral-500 → text-muted site-wide (QUAL-02)
   - [ ] 04-03-skip-link-keyboard-structural-PLAN.md — Global skip link + <main> landmark, scroll-px-4 cleanup, structural axe/keyboard/responsive asserts across suite (QUAL-01, QUAL-02)
   - [ ] 04-04-watch-embed-resource-hints-PLAN.md — Watch-page preconnect/dns-prefetch for player.vimeo.com + www.youtube.com; verify lazy iframe (QUAL-03)
   - [ ] 04-05-manual-audit-phase-gate-PLAN.md — Compute canonical contrast ratios, complete + sign off 04-A11Y-AUDIT.md (responsive + keyboard walk), full phase gate (QUAL-01, QUAL-02, QUAL-03)
