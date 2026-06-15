@@ -14,6 +14,7 @@ vi.mock('$app/state', () => ({ page: mockPageFooter }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import Footer from './Footer.svelte';
 import { getCategoriesInDisplayOrder } from '$lib/data';
 
@@ -161,6 +162,25 @@ describe('Footer — D-29 bottom strip', () => {
     // Confirm at least one of these elements contains the copyright text.
     const stripWithCopy = strips.find((s) => (s.textContent ?? '').includes('© 2026'));
     expect(stripWithCopy, 'bottom strip with copyright not found').toBeDefined();
+  });
+});
+
+describe('Footer — Phase 4 QUAL-02 muted contrast token (D-07)', () => {
+  it('section headings + copyright use the semantic text-muted token', () => {
+    component = mount(Footer, { target: makeHost(), props: {} });
+    const muted = Array.from(host.querySelectorAll('[class*="text-muted"]'));
+    // 3 column headings (Contact / Work / Site) + 1 copyright strip = 4 muted elements.
+    expect(muted.length).toBeGreaterThanOrEqual(4);
+  });
+
+  it('renders NO text-neutral-500 anywhere in the footer output (swept to text-muted)', () => {
+    component = mount(Footer, { target: makeHost(), props: {} });
+    expect(host.innerHTML).not.toContain('text-neutral-500');
+  });
+
+  it('passes axe structural checks (vitest-axe — STRUCTURE only, not contrast)', async () => {
+    component = mount(Footer, { target: makeHost(), props: {} });
+    expect(await axe(host)).toHaveNoViolations();
   });
 });
 

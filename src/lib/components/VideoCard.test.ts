@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import VideoCard from './VideoCard.svelte';
 import { getById, type Video } from '$lib/data';
 
@@ -112,6 +113,35 @@ describe('VideoCard — GRID-04 click target (D-13, D-14)', () => {
     component = mount(VideoCard, { target: makeHost(), props: { video: reel() } });
     // The chip should be a <span>, not an <a>. Total <a> count is 1 (the outer card).
     expect(host.querySelectorAll('a').length).toBe(1);
+  });
+});
+
+describe('VideoCard — Phase 4 QUAL-02 muted contrast token (D-07)', () => {
+  it('uploader meta uses the semantic text-muted token (not the failing text-neutral-500)', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel() } });
+    const uploader = Array.from(host.querySelectorAll('p')).find(
+      (p) => p.textContent?.trim() === reel().uploader
+    );
+    expect(uploader, 'uploader <p> not found').toBeDefined();
+    expect(uploader?.className).toMatch(/text-muted/);
+    // The original text-xs size class is preserved (only the color class changed).
+    expect(uploader?.className).toMatch(/text-xs/);
+  });
+
+  it('renders NO text-neutral-500 anywhere in the card output (swept to text-muted)', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel() } });
+    expect(host.innerHTML).not.toContain('text-neutral-500');
+  });
+
+  it('passes axe structural checks (vitest-axe — STRUCTURE only, not contrast)', async () => {
+    // VideoCard's root is an <li> (it's always rendered inside a CarouselRow/page <ul>).
+    // Mount into a real <ul> so axe's listitem rule reflects production nesting, not the
+    // isolated-mount artifact. axe proves STRUCTURE only (RESEARCH Pitfall 1) — color
+    // contrast is NOT validated under jsdom; the numeric AA proof is in 04-A11Y-AUDIT.md.
+    const ul = document.createElement('ul');
+    makeHost().appendChild(ul);
+    component = mount(VideoCard, { target: ul, props: { video: reel() } });
+    expect(await axe(host)).toHaveNoViolations();
   });
 });
 
