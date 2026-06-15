@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-03-PLAN.md
-last_updated: "2026-06-15T00:16:02.820Z"
+stopped_at: Completed 04-05-PLAN.md
+last_updated: "2026-06-15T15:24:19.019Z"
 progress:
   total_phases: 5
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 14
-  completed_plans: 13
+  completed_plans: 14
 ---
 
 # Project State
@@ -59,6 +59,7 @@ Plan: 5 of 5
 | Phase 04 P02 | 15 | 2 tasks | 7 files |
 | Phase 04 P04 | 17 | 1 tasks | 3 files |
 | Phase 04 P03 | 17 | 2 tasks | 11 files |
+| Phase 04 P05 | 12 | 4 tasks | 2 files |
 
 ## Accumulated Context
 
@@ -89,6 +90,7 @@ Recent decisions affecting current work:
 - [Phase 04]: [Phase 04]: D-10 watch embed warm-up — both static preconnect+crossorigin / dns-prefetch pairs (Vimeo+YouTube) in <svelte:head>; crossorigin="" (Svelte typing); axe on iframe routes needs { iframes: false }; toHaveNoViolations typed via src/vitest-axe.d.ts augmenting vitest Matchers<T=any>
 - [Phase 04]: [Phase 04]: One global skip link (sr-only/focus:not-sr-only, shared focus ring) -> new <main id="main"> landmark in +layout.svelte (D-05); CarouselRow [scroll-padding-inline:1rem] -> scroll-px-4
 - [Phase 04]: [Phase 04]: Dropped vitest-axe/extend-expect side-effect import from src/vitest-axe.d.ts (its zero-param Assertion augmentation triggers TS2428); type-only Matchers<T> augment + runtime import in setup file is the working split
+- [Phase 04]: [Phase 04]: TopNav inline-nav breakpoint raised sm->lg (hamburger lg:hidden) so MobileMenu covers the 640-879px tablet band where the ~877px inline nav overflows max-w-7xl (QUAL-01 reflow fix)
 
 ### Pending Todos
 
@@ -104,6 +106,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-15T00:15:45.082Z
-Stopped at: Completed 04-03-PLAN.md
+Last session: 2026-06-15T15:21:37.294Z
+Stopped at: Completed 04-05-PLAN.md
 Resume file: None

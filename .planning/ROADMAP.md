@@ -78,7 +78,7 @@ Decimal phases appear between their surrounding integers in numeric order.
   - [x] 04-02-muted-token-contrast-sweep-PLAN.md — Add --color-muted token + sweep failing text-neutral-500 → text-muted site-wide (QUAL-02)
   - [x] 04-03-skip-link-keyboard-structural-PLAN.md — Global skip link + <main> landmark, scroll-px-4 cleanup, structural axe/keyboard/responsive asserts across suite (QUAL-01, QUAL-02)
   - [x] 04-04-watch-embed-resource-hints-PLAN.md — Watch-page preconnect/dns-prefetch for player.vimeo.com + www.youtube.com; verify lazy iframe (QUAL-03)
-  - [ ] 04-05-manual-audit-phase-gate-PLAN.md — Compute canonical contrast ratios, complete + sign off 04-A11Y-AUDIT.md (responsive + keyboard walk), full phase gate (QUAL-01, QUAL-02, QUAL-03)
+  - [x] 04-05-manual-audit-phase-gate-PLAN.md — Compute canonical contrast ratios, complete + sign off 04-A11Y-AUDIT.md (responsive + keyboard walk), full phase gate (QUAL-01, QUAL-02, QUAL-03)
 
 ### Phase 5: Deploy
 **Goal**: The site is built statically and served live at the custom domain, replacing michellengo.net.
