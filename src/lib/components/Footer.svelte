@@ -14,6 +14,9 @@
     D-32 — ContactBlock reused VERBATIM (no orientation prop, no variants)
     D-38 — CONT-02 satisfied: editing email/phone in ContactBlock propagates here
 
+  Phase 4 D-07 (QUAL-02): section headings (Contact/Work/Site) + copyright strip
+  text-neutral-500 (~4.0:1 FAIL) → text-muted (semantic --color-muted ≈ 7.82:1, AA-safe).
+
   ESLint: svelte/no-navigation-without-resolve disabled — internal hrefs built
   from `${base}/...` (same idiom as TopNav + VideoCard + page-level /work link).
 
@@ -36,7 +39,7 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-12">
       <!-- Column 1: ContactBlock (D-26) — same shared component as /about + /contact (D-32, D-38) -->
       <div data-footer-col="contact">
-        <h3 class="text-xs uppercase tracking-wider text-neutral-500">Contact</h3>
+        <h3 class="text-xs uppercase tracking-wider text-muted">Contact</h3>
         <div class="mt-4">
           <ContactBlock />
         </div>
@@ -44,7 +47,7 @@
 
       <!-- Column 2: 8 categories mirror (D-27) — PBS retargeted per Phase 5 D-02 -->
       <div data-footer-col="work">
-        <h3 class="text-xs uppercase tracking-wider text-neutral-500">Work</h3>
+        <h3 class="text-xs uppercase tracking-wider text-muted">Work</h3>
         <ul class="mt-4 space-y-2 text-base">
           {#each categories as category (category)}
             {@const slug = categoryToSlug(category)}
@@ -67,7 +70,7 @@
 
       <!-- Column 3: secondary nav (D-28) — About, Press, Contact, View All Work → -->
       <div data-footer-col="site">
-        <h3 class="text-xs uppercase tracking-wider text-neutral-500">Site</h3>
+        <h3 class="text-xs uppercase tracking-wider text-muted">Site</h3>
         <ul class="mt-4 space-y-2 text-base">
           <li>
             <a
@@ -111,7 +114,7 @@
 
     <!-- Bottom strip (D-29): hairline border + copyright + Built with SvelteKit -->
     <div
-      class="mt-12 md:mt-16 pt-6 border-t border-white/10 text-center text-xs text-neutral-500 tracking-wider"
+      class="mt-12 md:mt-16 pt-6 border-t border-white/10 text-center text-xs text-muted tracking-wider"
     >
       © 2026 Michelle Ngo · Built with SvelteKit
     </div>

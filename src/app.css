@@ -33,4 +33,10 @@
   --color-cat-personal: oklch(0.78 0.18 330);
   --color-cat-edunon: oklch(0.78 0.18 90);
   --color-cat-other: oklch(0.78 0.05 250);
+
+  /* Phase 4 D-07/D-08: semantic muted/secondary text. Single AA-safe grey replacing
+     the failing text-neutral-500 (~4.0:1) sweep-wide. oklch(0.72 0 0) ≈ 7.82:1 on
+     bg-neutral-950 — clears AA 4.5:1 with margin; neutral (chroma 0) preserves the
+     cinematic monochrome aesthetic. Tailwind v4 auto-generates text-muted from this. */
+  --color-muted: oklch(0.72 0 0);
 }

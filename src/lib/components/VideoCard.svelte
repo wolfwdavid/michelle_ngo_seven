@@ -17,6 +17,9 @@
     D-06 hover: title underlines + thumb opacity 90 (group-hover)
     D-07 focus ring: white 2px + 2px offset on dark bg
 
+  Phase 4 D-07 (QUAL-02): uploader meta text-neutral-500 (~4.0:1 FAIL) → text-muted
+  (semantic --color-muted oklch(0.72 0 0) ≈ 7.82:1 on bg-neutral-950, clears AA 4.5:1).
+
   ESLint: svelte/no-navigation-without-resolve disabled for this file —
   the href is built from `$app/paths` base + video.id (already base-path
   safe). The rule would require resolve('/watch/[id]', { id }), which is
@@ -63,7 +66,7 @@
       <h3 class="line-clamp-2 text-sm font-medium md:text-base group-hover:underline">
         {video.title}
       </h3>
-      <p class="text-xs text-neutral-500">{video.uploader}</p>
+      <p class="text-xs text-muted">{video.uploader}</p>
     </div>
   </a>
 </li>
