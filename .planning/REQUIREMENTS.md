@@ -38,7 +38,7 @@ Requirements for initial release. Each maps to roadmap phases.
 ### Deploy
 
 - [x] **DEPL-01**: Static prerendered build via `@sveltejs/adapter-static`
-- [ ] **DEPL-02**: Automated deploy to GitHub Pages via CI workflow on push to main
+- [x] **DEPL-02**: Automated deploy to GitHub Pages via CI workflow on push to main
 - [ ] **DEPL-03**: Serves at custom domain `michellengo.net` (CNAME committed, root base path)
 
 ## v2 Requirements
@@ -90,7 +90,7 @@ Which phases cover which requirements. Updated during roadmap creation.
 | QUAL-02 | Phase 4 | Complete |
 | QUAL-03 | Phase 4 | Complete |
 | DEPL-01 | Phase 5 | Complete |
-| DEPL-02 | Phase 5 | Pending |
+| DEPL-02 | Phase 5 | Complete |
 | DEPL-03 | Phase 5 | Pending |
 
 **Coverage:**
