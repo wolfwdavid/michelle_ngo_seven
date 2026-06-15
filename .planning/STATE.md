@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: unknown
-stopped_at: Completed 04-05-PLAN.md
-last_updated: "2026-06-15T16:36:51.347Z"
+stopped_at: Completed 05-01-PLAN.md
+last_updated: "2026-06-15T19:21:21.046Z"
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 14
-  completed_plans: 14
+  total_plans: 17
+  completed_plans: 15
 ---
 
 # Project State
@@ -19,12 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-14)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** Phase 04 — responsive-accessibility
+**Current focus:** Phase 05 — deploy
 
 ## Current Position
 
-Phase: 5
-Plan: Not started
+Phase: 05 (deploy) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -60,6 +60,7 @@ Plan: Not started
 | Phase 04 P04 | 17 | 1 tasks | 3 files |
 | Phase 04 P03 | 17 | 2 tasks | 11 files |
 | Phase 04 P05 | 12 | 4 tasks | 2 files |
+| Phase 05 P01 | 16 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -91,6 +92,8 @@ Recent decisions affecting current work:
 - [Phase 04]: [Phase 04]: One global skip link (sr-only/focus:not-sr-only, shared focus ring) -> new <main id="main"> landmark in +layout.svelte (D-05); CarouselRow [scroll-padding-inline:1rem] -> scroll-px-4
 - [Phase 04]: [Phase 04]: Dropped vitest-axe/extend-expect side-effect import from src/vitest-axe.d.ts (its zero-param Assertion augmentation triggers TS2428); type-only Matchers<T> augment + runtime import in setup file is the working split
 - [Phase 04]: [Phase 04]: TopNav inline-nav breakpoint raised sm->lg (hamburger lg:hidden) so MobileMenu covers the 640-879px tablet band where the ~877px inline nav overflows max-w-7xl (QUAL-01 reflow fix)
+- [Phase 05]: robots.txt blanket Disallow: / replaced with Allow: / + Sitemap directive pointing at https://michellengo.net/sitemap.xml — apex domain replaces live indexed portfolio
+- [Phase 05]: test-asset-paths.mjs uses recursive readdirSync traversal (covers 71 nested HTML files) rather than shell glob; apex-relative ./_app/ hrefs asserted at build time
 
 ### Pending Todos
 
@@ -106,6 +109,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-15T15:21:37.294Z
-Stopped at: Completed 04-05-PLAN.md
+Last session: 2026-06-15T19:21:21.042Z
+Stopped at: Completed 05-01-PLAN.md
 Resume file: None
