@@ -14,6 +14,7 @@ vi.mock('$app/state', () => ({ page: mockPageW }));
 vi.mock('$app/paths', () => ({ base: '' }));
 
 import { mount, unmount } from 'svelte';
+import { axe } from 'vitest-axe';
 import Page from './+page.svelte';
 
 // SvelteKit's PageLoad generic widens the awaited return to `void | (... & Record<string, any>)`,
@@ -218,5 +219,91 @@ describe('/watch/[id] — CONT-03 embed + metadata (mount)', () => {
     const iframes = hostW.querySelectorAll('iframe');
     expect(iframes.length).toBe(1);
     expect(iframes[0]!.getAttribute('src')).toBe(yt.embed);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// QUAL-03 (D-09 / D-10): the /watch/[id] head warms the player connection with
+// preconnect (+ crossorigin) + dns-prefetch hints for the two confirmed embed
+// origins (player.vimeo.com, www.youtube.com), while the embed iframe KEEPS
+// loading="lazy" (NO click-to-play facade — D-09 upholds Phase 3 D-33).
+// NOTE (RESEARCH §Validation Map): <svelte:head> content is hoisted to
+// document.head, not into the mount host — query document.head, not hostW.
+// Clean up the injected head links in afterEach so they don't leak across tests.
+// ---------------------------------------------------------------------------
+describe('/watch/[id] — QUAL-03 resource hints + lazy embed (D-09/D-10)', () => {
+  afterEach(() => {
+    // Remove any preconnect/dns-prefetch links the mounted page hoisted into <head>
+    // so they don't accumulate across mounts in the shared jsdom document.
+    for (const el of Array.from(
+      document.head.querySelectorAll('link[rel="preconnect"], link[rel="dns-prefetch"]')
+    )) {
+      el.remove();
+    }
+  });
+
+  it('head has a Vimeo preconnect (with crossorigin) + dns-prefetch fallback', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    const preconnect = document.head.querySelector(
+      'link[rel="preconnect"][href="https://player.vimeo.com"]'
+    );
+    expect(preconnect).not.toBeNull();
+    expect(preconnect!.hasAttribute('crossorigin')).toBe(true);
+
+    const dnsPrefetch = document.head.querySelector(
+      'link[rel="dns-prefetch"][href="https://player.vimeo.com"]'
+    );
+    expect(dnsPrefetch).not.toBeNull();
+  });
+
+  it('head has a YouTube preconnect (with crossorigin) + dns-prefetch fallback', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    const preconnect = document.head.querySelector(
+      'link[rel="preconnect"][href="https://www.youtube.com"]'
+    );
+    expect(preconnect).not.toBeNull();
+    expect(preconnect!.hasAttribute('crossorigin')).toBe(true);
+
+    const dnsPrefetch = document.head.querySelector(
+      'link[rel="dns-prefetch"][href="https://www.youtube.com"]'
+    );
+    expect(dnsPrefetch).not.toBeNull();
+  });
+
+  it('emits ONLY the two confirmed embed origins as preconnect hints (no others)', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    const hosts = Array.from(document.head.querySelectorAll('link[rel="preconnect"]'))
+      .map((l) => l.getAttribute('href'))
+      .sort();
+    expect(hosts).toEqual(['https://player.vimeo.com', 'https://www.youtube.com']);
+  });
+
+  it('keeps the embed iframe lazy — no click-to-play facade (D-09)', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    const iframes = hostW.querySelectorAll('iframe');
+    expect(iframes.length).toBe(1);
+    expect(iframes[0]!.getAttribute('loading')).toBe('lazy');
+    expect(iframes[0]!.getAttribute('src')).toBe(data.video.embed);
+  });
+
+  it('watch route mounts with 0 axe structural violations (regression guard)', async () => {
+    const data = await callLoad({ params: { id: producerReelId } } as Parameters<typeof load>[0]);
+    componentW = mount(Page, { target: makeHostW(), props: { data } });
+
+    // jsdom can't run color-contrast/layout rules (they return "incomplete",
+    // not "violation") — this asserts STRUCTURE only (RESEARCH Pitfall 1).
+    // iframes:false — the watch page renders a real <iframe>; axe-core otherwise
+    // tries to postMessage into the cross-origin embed frame ("Respondable target
+    // must be a frame in the current window") which jsdom can't service. We only
+    // need to scan the host document's own structure, not inside the embed.
+    expect(await axe(hostW, { iframes: false })).toHaveNoViolations();
   });
 });

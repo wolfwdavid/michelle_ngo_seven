@@ -12,6 +12,13 @@
     D-19 — heading hierarchy: h1 (page title), h2 (rail section), h3 (card titles, via VideoCard)
     D-09 hairline divider — border-t border-white/10 between metadata and rail
 
+  Phase 4 (QUAL-03):
+    D-09 — keep the direct lazy iframe; NO click-to-play facade (upholds D-33). loading="lazy" stays.
+    D-10 — preconnect (+crossorigin) + dns-prefetch hints for the two confirmed embed
+           origins (player.vimeo.com, www.youtube.com) warm the player connection before
+           the lazy iframe requests it. crossorigin is required (else a wasted 2nd connection).
+           Absolute origins are NOT base-path affected — do not prefix with base.
+
   ESLint: svelte/no-navigation-without-resolve disabled for this file —
   the rail-heading <a href> is built from `$app/paths` base + categoryToSlug() output
   (already base-path safe). The rule would require resolve('/work/[category]', {category}),
@@ -68,6 +75,13 @@
        Phase 2 D-15). No runtime user input flows into the JSON payload. -->
   <!-- eslint-disable-next-line svelte/no-at-html-tags -->
   {@html `<script type="application/ld+json">${JSON.stringify(videoJsonLd)}<` + `/script>`}
+  <!-- Phase 4 D-10: warm the player connection before the lazy iframe requests it.
+       crossorigin is required (RESEARCH Pitfall 3) — without it the browser opens a
+       wasted second connection. Absolute origins are not base-path affected (D-10). -->
+  <link rel="preconnect" href="https://player.vimeo.com" crossorigin="" />
+  <link rel="dns-prefetch" href="https://player.vimeo.com" />
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin="" />
+  <link rel="dns-prefetch" href="https://www.youtube.com" />
 </svelte:head>
 
 <article class="mx-auto px-4 sm:px-6 lg:px-8 py-6">
