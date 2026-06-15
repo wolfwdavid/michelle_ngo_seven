@@ -14,6 +14,8 @@
   Phase 4 additions:
     D-13 — scroll-aware transparency mode ON `/` ONLY (transparent over hero, solid past it)
     D-14 — IntersectionObserver on #hero-sentinel (rendered by HeroPoster.svelte), wired via $effect with cleanup on route change / unmount
+    D-07 (QUAL-02) — About/Press/Contact nav-link wrapper <li> text-neutral-500 (~4.0:1 FAIL)
+                     → text-muted (semantic --color-muted ≈ 7.82:1, AA-safe); hover:text-white kept
 
   $app/state contract: page.url.pathname is REACTIVE inside .svelte files (SvelteKit 2.27+).
   Active-link detection re-runs whenever the user navigates. page.route.id is
@@ -143,7 +145,7 @@
           </a>
         </li>
       {/each}
-      <li class="ml-2 flex gap-3 text-neutral-500">
+      <li class="ml-2 flex gap-3 text-muted">
         <a href={`${base}/about`} class="hover:text-white">About</a>
         <a href={`${base}/press`} class="hover:text-white">Press</a>
         <a href={`${base}/contact`} class="hover:text-white">Contact</a>

@@ -59,7 +59,7 @@
     it's really lived. The show gives a glimpse into American life, and a chance for everyday
     Americans to be heard.
   </blockquote>
-  <p class="mt-2 text-xs text-neutral-500">Description from pbs.org/american-portrait</p>
+  <p class="mt-2 text-xs text-muted">Description from pbs.org/american-portrait</p>
 
   <p class="mt-6">
     <a
