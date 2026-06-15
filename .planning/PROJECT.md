@@ -22,10 +22,11 @@ The front page must present Michelle's body of work as an immediately browsable,
 - ✓ Work page — full 56-card catalog with on-page category-chip filter + URL sync (PAGE-02) — Phase 3
 - ✓ Press page — network-grouped credits with hover-preloaded watch links (PAGE-03) — Phase 3
 - ✓ Contact page — info-only cinematic band, no form (PAGE-04) — Phase 3
+- ✓ Responsive reflow at 375/768/1280 with no horizontal overflow; AA-contrast text via semantic `--color-muted` token (QUAL-01, QUAL-02) — Phase 4
+- ✓ Keyboard-navigable: skip-link + single `<main>` landmark, visible focus rings, operable carousels/chips; lazy embeds with preconnect/dns-prefetch hints (QUAL-02, QUAL-03) — Phase 4
 
 ### Active
 
-- [ ] Responsive, accessible (keyboard-navigable carousels, AA contrast)
 - [ ] Deploys to GitHub Pages at custom domain `michellengo.net` (CNAME, root base path)
 
 ### Out of Scope
@@ -61,6 +62,8 @@ The front page must present Michelle's body of work as an immediately browsable,
 | Reuse existing `videos.json` | Catalog already curated across siblings; fastest path to content | — Pending |
 | YouTube-style carousel home (rows by category) | User's signature requirement; replaces _four's hero+grid home | ✓ Good — carousel-first home shipped, prerenders all 8 rows PBS-first, 0 iframes (Phase 2) |
 | Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | ✓ Done — shared `PageTitleBand`, /work category-chip filter, watch page verified (Phase 3) |
+| Raise TopNav inline-nav breakpoint `sm`→`lg` | 8 long category names (~877px) overflowed the 640–879px tablet band; MobileMenu now covers it until ≥1024px | ✓ Good — caught by Playwright reflow walk, 0 overflow at 768px after fix (Phase 4) |
+| One semantic `--color-muted` token (oklch 0.72, ~7.82:1) | Replace ad-hoc `text-neutral-500` (~4.0:1, fails AA) with one AA-safe muted token | ✓ Good — swept across VideoCard/Footer/TopNav/PBS, all text ≥7.48:1 (Phase 4) |
 | Custom domain `michellengo.net` via CNAME | It is directly replacing that live site | — Pending |
 
 ## Evolution
@@ -81,4 +84,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-14 after Phase 3 (Watch & Pages) complete*
+*Last updated: 2026-06-15 after Phase 4 (Responsive & Accessibility) complete*
