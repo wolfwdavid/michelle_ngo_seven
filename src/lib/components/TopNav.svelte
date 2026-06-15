@@ -8,7 +8,7 @@
     D-39 — lives in +layout.svelte (this component is imported there)
     D-40 — wordmark left, 8 categories inline, About/Press/Contact quieter at far right
     D-41 — active category gets categoryAccent() class; /work and /watch never highlight
-    D-42 — hamburger triggers MobileMenu overlay (<sm only)
+    D-42 — hamburger triggers MobileMenu overlay (<lg only)
     D-14 carry-forward — data-sveltekit-preload-data="hover" on category links
 
   Phase 4 additions:
@@ -127,8 +127,8 @@
   <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
     <a href={base || '/'} class="text-sm font-bold uppercase tracking-widest">Michelle Ngo</a>
 
-    <!-- Desktop links (≥sm) -->
-    <ul class="hidden sm:flex items-center gap-4 text-xs uppercase tracking-wider">
+    <!-- Desktop links (≥lg) -->
+    <ul class="hidden lg:flex items-center gap-4 text-xs uppercase tracking-wider">
       {#each categories as category (category)}
         {@const slug = categoryToSlug(category)}
         {@const href =
@@ -152,10 +152,10 @@
       </li>
     </ul>
 
-    <!-- Hamburger (<sm) -->
+    <!-- Hamburger (<lg) -->
     <button
       type="button"
-      class="sm:hidden p-2 -mr-2"
+      class="lg:hidden p-2 -mr-2"
       aria-label="Open menu"
       onclick={() => (mobileOpen = true)}
     >
