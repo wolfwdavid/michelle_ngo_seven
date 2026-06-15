@@ -55,13 +55,15 @@ describe('/about — ABT-01 / ABT-02 / D-22 composition', () => {
   });
 
   it('container uses max-w-2xl editorial width (D-21)', () => {
+    // 04-05: the landmark <main> now lives once in +layout.svelte (D-05); this page's
+    // editorial-width wrapper is a plain <div> to avoid nested <main> at runtime.
     component = mount(Page, { target: makeHost(), props: {} });
-    const main = host.querySelector('main');
-    expect(main?.className).toContain('max-w-2xl');
-    expect(main?.className).toContain('mx-auto');
-    expect(main?.className).toContain('px-4');
-    expect(main?.className).toContain('sm:px-6');
-    expect(main?.className).toContain('lg:px-8');
+    const container = host.querySelector('.max-w-2xl');
+    expect(container?.className).toContain('max-w-2xl');
+    expect(container?.className).toContain('mx-auto');
+    expect(container?.className).toContain('px-4');
+    expect(container?.className).toContain('sm:px-6');
+    expect(container?.className).toContain('lg:px-8');
   });
 
   it('renders <ContactBlock /> with 5 channels in D-36 order (Email → Phone → IMDb → LinkedIn → Vimeo)', () => {

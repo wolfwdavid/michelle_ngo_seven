@@ -40,10 +40,11 @@ describe('/contact — CONT-01 / D-37 composition', () => {
   });
 
   it('container uses max-w-2xl editorial width (D-37)', () => {
+    // 04-05: landmark <main> lives once in +layout.svelte (D-05); page wrapper is a <div>.
     component = mount(Page, { target: makeHost(), props: {} });
-    const main = host.querySelector('main');
-    expect(main?.className).toContain('max-w-2xl');
-    expect(main?.className).toContain('mx-auto');
+    const container = host.querySelector('.max-w-2xl');
+    expect(container?.className).toContain('max-w-2xl');
+    expect(container?.className).toContain('mx-auto');
   });
 
   it('renders <ContactBlock /> with 5 channels in D-36 order (Email → Phone → IMDb → LinkedIn → Vimeo)', () => {

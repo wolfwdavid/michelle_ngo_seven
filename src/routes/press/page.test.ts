@@ -105,13 +105,14 @@ describe('/press render — D-12, D-13, D-14, D-15, D-16', () => {
   });
 
   it('container uses max-w-3xl editorial width (D-14)', async () => {
+    // 04-05: landmark <main> lives once in +layout.svelte (D-05); page wrapper is a <div>.
     const data = await callLoad();
     component = mount(Page, { target: makeHost(), props: { data } });
-    const main = host.querySelector('main');
-    expect(main?.className).toContain('max-w-3xl');
-    expect(main?.className).toContain('px-4');
-    expect(main?.className).toContain('sm:px-6');
-    expect(main?.className).toContain('lg:px-8');
+    const container = host.querySelector('.max-w-3xl');
+    expect(container?.className).toContain('max-w-3xl');
+    expect(container?.className).toContain('px-4');
+    expect(container?.className).toContain('sm:px-6');
+    expect(container?.className).toContain('lg:px-8');
   });
 
   it('renders the cinematic title band: h1 inside <header>, exactly one accent rule (Phase 3 D-05/D-06)', async () => {

@@ -22,10 +22,12 @@
   <meta name="description" content="Reach Michelle Ngo by email or phone." />
 </svelte:head>
 
-<main class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+<!-- Phase 4 (04-05): single <main> landmark lives in +layout.svelte (D-05); use <div>
+  here to avoid nested <main> (axe landmark-no-duplicate-main) when layout+page co-mount. -->
+<div class="mx-auto max-w-2xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
   <PageTitleBand title="Contact" />
 
   <div class="mt-10 md:mt-12">
     <ContactBlock />
   </div>
-</main>
+</div>

@@ -37,7 +37,9 @@
   />
 </svelte:head>
 
-<main class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+<!-- Phase 4 (04-05): single <main> landmark lives in +layout.svelte (D-05); use <div>
+  here to avoid nested <main> (axe landmark-no-duplicate-main) when layout+page co-mount. -->
+<div class="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8 py-12 md:py-16">
   <PageTitleBand title="Press" />
 
   <div class="mt-10 md:mt-12 space-y-12 md:space-y-16">
@@ -60,4 +62,4 @@
       </section>
     {/each}
   </div>
-</main>
+</div>
