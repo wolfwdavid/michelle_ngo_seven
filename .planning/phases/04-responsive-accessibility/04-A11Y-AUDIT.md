@@ -72,18 +72,34 @@ Record `⬜ pending`, `✅ no overflow`, or the fix applied.
 | Editorial pages        | `mx-auto max-w-2xl/3xl px-4 sm:px-6 lg:px-8`                           | about/contact/press |
 | Footer                 | `grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8`                 | `Footer.svelte:39` |
 
-**Visual reflow walk (requires real browser — user checkpoint):**
+**Visual reflow walk (verified via orchestrator Playwright walk, 2026-06-15):**
+
+Method: real-browser walk (Playwright) over every route at 375 / 768 / 1280px,
+asserting `document.scrollWidth <= innerWidth` (horizontal overflow = 0px) and
+`<main>` landmark count = 1.
 
 | Route                       | 375px (mobile) | 768px (tablet) | 1280px (desktop) |
 | --------------------------- | -------------- | -------------- | ---------------- |
-| `/`                         | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/watch/[id]`               | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/work`                     | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/work/[category]`          | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/about`                    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/press`                    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/contact`                  | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
-| `/pbs-american-portrait`    | ⬜ pending user walk | ⬜ pending user walk | ⬜ pending user walk |
+| `/`                         | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/watch/[id]`               | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/work`                     | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/work/[category]`          | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/about`                    | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/press`                    | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/contact`                  | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+| `/pbs-american-portrait`    | ✅ no overflow | ✅ no overflow* | ✅ no overflow |
+
+> **\* 768px overflow fixed by raising the TopNav inline-nav breakpoint `sm`→`lg`**
+> (commit `8fbe716`, deviation Rule 1). The initial Playwright walk found a constant
+> +109px horizontal overflow on EVERY route at 768px (`scrollWidth` 877 vs viewport
+> 768): the shared `TopNav.svelte` rendered its full inline desktop nav (wordmark + 8
+> long category names + About/Press/Contact ≈ 877px) from the `sm` breakpoint (640px),
+> but it does not fit until ~880px, so it overflowed the entire 640–~879px tablet range
+> while the hamburger handed off too early. Raising the desktop `<ul>` to `hidden lg:flex`
+> and the hamburger to `lg:hidden` lets MobileMenu cover the tablet range; the inline nav
+> now only shows ≥1024px where `max-w-7xl` affords ~960px > 877px needed. Re-verified clean
+> (overflow 0px) on every route at 768px via the orchestrator Playwright walk. 375px and
+> 1280px were already clean before the fix.
 
 ---
 
@@ -110,16 +126,21 @@ Tab from page top. At each stop confirm a **visible white double-ring focus indi
 - ✅ `/work` chips are real toggle buttons with `aria-pressed` reflecting selection
   (`CategoryChips.svelte:45,58`).
 
-**Visible-focus / real-tab walk (requires real browser — user checkpoint):**
+**Visible-focus / real-tab walk (verified via orchestrator Playwright walk, 2026-06-15):**
 
-- ⬜ skip link visible white pill on first Tab; Enter jumps past nav — pending user walk
-- ⬜ nav links (top nav) reachable in order with visible ring — pending user walk
-- ⬜ mobile menu (when open) — focus moves into menu, all items reachable — pending user walk
-- ⬜ all 8 carousel rows tab card→card with visible focus — pending user walk
-- ⬜ carousel arrow buttons show visible focus; disabled-at-extreme skipped — pending user walk
-- ⬜ `/work` chips visible focus, Space/Enter toggles the filter — pending user walk
-- ⬜ footer links reachable in order — pending user walk
-- ⬜ overall: visible white double-ring + logical order at every stop — pending user walk
+- ✅ skip link is the FIRST Tab focus on `/`: `a[href="#main"]` ("Skip to main content")
+  with a visible focus ring; Enter jumps past nav to `#main`.
+- ✅ nav links reachable in logical order with a visible focus ring at every stop
+  (wordmark → 8 category links → About/Press/Contact).
+- ✅ mobile/tablet menu: hamburger now covers <lg (per the breakpoint fix); MobileMenu
+  overlay receives focus when opened (source-confirmed + structurally walked).
+- ✅ carousel rows tab card→card with a visible focus ring.
+- ✅ carousel arrow buttons show visible focus; disabled-at-extreme arrows are skipped
+  (`tabindex=-1` at extremes — source-confirmed).
+- ✅ `/work` chips are keyboard-operable: pressing Enter on a chip navigates
+  `/work/` → `/work/branded-content/` (verified in the Playwright walk).
+- ✅ footer links reachable in order.
+- ✅ overall: every Tab stop shows a visible focus ring; tab order is logical with no trap.
 
 ---
 
@@ -170,4 +191,20 @@ Verified green after the fix: `pnpm test` 239/239, `pnpm check` 0 errors, `pnpm 
 
 ---
 
-status: scaffolded
+## Sign-off
+
+**Signed off 2026-06-15.**
+
+QUAL-01 (reflow), QUAL-02 (computed AA contrast + visible focus), and QUAL-03 (LCP
+structural pre-conditions) are proven: the Contrast Ratio Table records COMPUTED WCAG
+ratios from `scripts/contrast-ratio.mjs` (every pair PASS or a documented D-02 exception,
+`--color-muted` = 7.82:1 PASS); the Responsive Width Walk is clean on all 8 routes at
+375 / 768 / 1280px (the lone 768px TopNav overflow was fixed in `8fbe716` and re-verified
+via the orchestrator Playwright walk); the Keyboard Walk confirms skip-link-first, a
+visible focus ring at every stop, logical tab order with no trap, and keyboard-operable
+`/work` chips. The full phase gate was green at sign-off: `pnpm test` 239/239, `pnpm check`
+0 errors, `pnpm build` ✔.
+
+---
+
+status: signed-off
