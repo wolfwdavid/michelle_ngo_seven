@@ -10,10 +10,10 @@ Requirements for the Hover Preview milestone. Each maps to a roadmap phase.
 
 ### Hover Preview
 
-- [ ] **HOVER-01**: Hovering or keyboard-focusing a carousel card lazy-instantiates and muted-autoplays that video's real Vimeo/YouTube embed after a short intent delay; moving away tears the embed down and restores the poster
-- [ ] **HOVER-02**: When the user has `prefers-reduced-motion: reduce` set, no preview autoplay or motion occurs — the card stays a static poster
+- [x] **HOVER-01**: Hovering or keyboard-focusing a carousel card lazy-instantiates and muted-autoplays that video's real Vimeo/YouTube embed after a short intent delay; moving away tears the embed down and restores the poster
+- [x] **HOVER-02**: When the user has `prefers-reduced-motion: reduce` set, no preview autoplay or motion occurs — the card stays a static poster
 - [ ] **HOVER-03**: On touch / no-hover devices, a tap navigates to the watch page as before, with no preview instantiated and no stuck/broken preview state
-- [ ] **HOVER-04**: Hover previews are always muted; audio plays only on the dedicated watch page
+- [x] **HOVER-04**: Hover previews are always muted; audio plays only on the dedicated watch page
 
 ## Future Requirements
 
@@ -46,10 +46,10 @@ Which phases cover which requirements. Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HOVER-01 | Phase 6 | Pending |
-| HOVER-02 | Phase 6 | Pending |
+| HOVER-01 | Phase 6 | Complete |
+| HOVER-02 | Phase 6 | Complete |
 | HOVER-03 | Phase 6 | Pending |
-| HOVER-04 | Phase 6 | Pending |
+| HOVER-04 | Phase 6 | Complete |
 
 **Coverage:**
 - v1.1 requirements: 4 total
