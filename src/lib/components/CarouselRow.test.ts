@@ -1,5 +1,5 @@
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mount, unmount } from 'svelte';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { mount, unmount, tick } from 'svelte';
 import { axe } from 'vitest-axe';
 import CarouselRow from './CarouselRow.svelte';
 import { getByCategory, categoryToSlug, type Category, type Video } from '$lib/data';
@@ -198,5 +198,112 @@ describe('CarouselRow — QUAL-01 responsive card-width proxy (class presence)',
     const ul = host.querySelector('ul[role="list"]');
     expect(ul?.className).toContain('scroll-px-4');
     expect(ul?.className).not.toContain('scroll-padding-inline');
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 6 Wave 0 (TDD/Nyquist): hover-preview capability gating.
+//
+// CarouselRow owns the environment reads (it already reads
+// '(prefers-reduced-motion: reduce)' in its $effect). Plan 06-03 adds a
+// '(hover: hover) and (pointer: fine)' read and threads a derived
+// `canPreview` down to each VideoCard as the `preview` prop.
+//
+//   HOVER-02  reduced-motion ⇒ preview=false on every card ⇒ no iframe on hover
+//   HOVER-03  no-hover/touch  ⇒ preview=false ⇒ no iframe, single /watch/ anchor
+//   positive  capable + motion-ok ⇒ hover arms an iframe (proves the gate, not a
+//             dead feature). This positive control is the load-bearing RED here:
+//             it cannot pass until VideoCard mounts a gated preview iframe (06-02)
+//             AND CarouselRow passes preview=true (06-03).
+//
+// matchMedia is stubbed per-query so we can drive each gate independently.
+// jsdom has no layout, so we assert iframe presence/absence + anchor count only.
+// ---------------------------------------------------------------------------
+
+function stubMatchMedia(map: Record<string, boolean>) {
+  vi.stubGlobal('matchMedia', (q: string) => ({
+    matches: map[q] ?? false,
+    media: q,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    onchange: null,
+    dispatchEvent: () => false,
+  }));
+}
+
+function firstWatchAnchor(): HTMLAnchorElement {
+  const a = host.querySelector('a[href*="/watch/"]') as HTMLAnchorElement | null;
+  if (!a) throw new Error('no /watch/ anchor found in mounted row');
+  return a;
+}
+
+describe('CarouselRow — HOVER-02 reduced-motion suppresses preview', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('mounts zero iframes after a simulated hover when prefers-reduced-motion=true', async () => {
+    stubMatchMedia({ '(prefers-reduced-motion: reduce)': true });
+    mountRow();
+    await tick(); // flush the $effect so reduceMotion is read before we hover
+
+    firstWatchAnchor().dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(600);
+
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+  });
+});
+
+describe('CarouselRow — HOVER-03 no-hover/touch suppresses preview, anchor intact', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('zero iframes on hover when (hover:hover) is false, and one /watch/ anchor per card', async () => {
+    stubMatchMedia({ '(hover: hover) and (pointer: fine)': false });
+    const { videos } = mountRow();
+    await tick();
+
+    firstWatchAnchor().dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(600);
+
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+    // Tap-navigation intact: exactly one /watch/ anchor per card, no extra <a>.
+    expect(host.querySelectorAll('a[href*="/watch/"]').length).toBe(videos.length);
+    expect(host.querySelectorAll('a').length).toBe(videos.length);
+  });
+});
+
+describe('CarouselRow — HOVER positive control (capable + motion ok)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('arms at least one iframe on hover when capable and motion is allowed', async () => {
+    stubMatchMedia({
+      '(prefers-reduced-motion: reduce)': false,
+      '(hover: hover) and (pointer: fine)': true,
+    });
+    mountRow();
+    await tick();
+
+    firstWatchAnchor().dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(500);
+
+    expect(host.querySelectorAll('iframe').length).toBeGreaterThanOrEqual(1);
   });
 });
