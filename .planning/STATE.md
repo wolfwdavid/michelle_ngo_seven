@@ -1,12 +1,12 @@
 ---
 gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
-status: unknown
-stopped_at: Milestone v1.0 complete — live on GitHub Pages; apex cutover dropped by user decision
-last_updated: "2026-06-16T15:53:07.335Z"
+milestone: v1.1
+milestone_name: Hover Preview
+status: roadmap_ready
+stopped_at: v1.1 roadmap created — Phase 6 (Hover Preview) defined and ready to plan
+last_updated: "2026-06-16T16:10:00.000Z"
 progress:
-  total_phases: 5
+  total_phases: 6
   completed_phases: 5
   total_plans: 17
   completed_plans: 17
@@ -19,15 +19,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-16)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** v1.1 Hover Preview — defining requirements
+**Current focus:** v1.1 Hover Preview — Phase 6 roadmapped, ready to plan
 
 ## Current Position
 
-Milestone: v1.1 Hover Preview — STARTED (defining requirements)
-Phase: Not started (defining requirements)
-Plan: —
-Status: Defining requirements
-Last activity: 2026-06-16 — Milestone v1.1 started (Hover Preview)
+Milestone: v1.1 Hover Preview — roadmap created
+Phase: 6 — Hover Preview (defined, ready to plan)
+Plan: — (none yet)
+Status: Ready to plan Phase 6
+Last activity: 2026-06-16 — v1.1 roadmap created; all 4 HOVER reqs mapped to Phase 6
+
+Next: `/gsd:plan-phase 6`
 
 (v1.0 MVP shipped + live at https://wolfwdavid.github.io/michelle_ngo_seven/)
 
@@ -113,10 +115,10 @@ None yet.
 
 [Issues that affect future work]
 
-None yet.
+- [v1.1] Phase 6 must not regress QUAL-03: home initial render must keep ZERO eager iframes — previews lazy-instantiate only on hover/focus intent. This is a hard non-regression gate for the milestone.
 
 ## Session Continuity
 
-Last session: 2026-06-16T13:20:00.000Z
-Stopped at: Milestone v1.0 complete — live on GitHub Pages; apex cutover dropped by user decision
+Last session: 2026-06-16T16:10:00.000Z
+Stopped at: v1.1 roadmap created — Phase 6 (Hover Preview) defined and ready to plan
 Resume file: None

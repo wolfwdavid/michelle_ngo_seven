@@ -46,16 +46,16 @@ Which phases cover which requirements. Populated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| HOVER-01 | TBD | Pending |
-| HOVER-02 | TBD | Pending |
-| HOVER-03 | TBD | Pending |
-| HOVER-04 | TBD | Pending |
+| HOVER-01 | Phase 6 | Pending |
+| HOVER-02 | Phase 6 | Pending |
+| HOVER-03 | Phase 6 | Pending |
+| HOVER-04 | Phase 6 | Pending |
 
 **Coverage:**
 - v1.1 requirements: 4 total
-- Mapped to phases: 0 (pending roadmap)
-- Unmapped: 4 ⚠️
+- Mapped to phases: 4 ✓
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-06-16*
-*Last updated: 2026-06-16 after milestone v1.1 definition*
+*Last updated: 2026-06-16 — v1.1 roadmap created (all 4 HOVER reqs mapped to Phase 6)*
