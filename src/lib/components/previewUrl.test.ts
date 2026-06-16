@@ -78,7 +78,10 @@ describe('buildPreviewUrl — HOVER-04 every preview is muted', () => {
       } else if (v.source === 'youtube') {
         expect(p.get('mute'), `youtube ${v.id} missing mute=1`).toBe('1');
       } else {
-        throw new Error(`unexpected source for ${v.id}`);
+        // Exhaustive: `v` narrows to `never` here (source is 'vimeo' | 'youtube').
+        // This defensive branch guards against a future source being added without
+        // a muted param; cast keeps the diagnostic string compiling.
+        throw new Error(`unexpected source for ${(v as { id: string }).id}`);
       }
     }
   });

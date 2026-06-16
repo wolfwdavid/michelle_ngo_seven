@@ -28,9 +28,11 @@
 -->
 <script lang="ts">
   /* eslint-disable svelte/no-navigation-without-resolve */
+  import { flushSync, onDestroy } from 'svelte';
   import { base } from '$app/paths';
   import type { Video } from '$lib/data';
   import CategoryTag from './CategoryTag.svelte';
+  import { buildPreviewUrl } from './previewUrl';
 
   type Props = {
     video: Video;
@@ -38,10 +40,92 @@
     eager?: boolean;
     /** Additive (Phase 2 / UI-SPEC Pitfall 3): extra classes for the track <li> (default ''). */
     class?: string;
+    /**
+     * Opt-in (D-03a): only CarouselRow passes preview={true}. Default false →
+     * byte-identical render elsewhere (/work grid, /watch rail). When true, a
+     * ~500ms hover/focus intent mounts a single muted iframe over the poster;
+     * leaving for ~150ms tears it down. The iframe element only exists while
+     * active (D-08 zero-eager-iframe gate).
+     */
+    preview?: boolean;
   };
-  let { video, eager = false, class: className = '' }: Props = $props();
+  let { video, eager = false, class: className = '', preview = false }: Props = $props();
 
   let loaded = $state(false);
+
+  // Hover/focus preview lifecycle (HOVER-01). `active` gates the iframe's
+  // existence (D-08); `playable` crossfades the poster out once the iframe
+  // fires 'load' (D-04 pragmatic readiness).
+  let active = $state(false);
+  let playable = $state(false);
+  let enterTimer: ReturnType<typeof setTimeout> | undefined;
+  let leaveTimer: ReturnType<typeof setTimeout> | undefined;
+
+  function arm() {
+    // HOVER-02: when preview is off (reduced-motion / no-hover path threaded
+    // from CarouselRow), never start a timer — the feature stays fully dormant.
+    if (!preview) return;
+    clearTimeout(leaveTimer);
+    // flushSync: the {#if active} iframe mounts in the same tick the timer fires
+    // (the fake-timer lifecycle tests query the DOM right after advancing).
+    enterTimer = setTimeout(() => flushSync(() => (active = true)), 500);
+  }
+
+  function disarm() {
+    clearTimeout(enterTimer);
+    leaveTimer = setTimeout(
+      () =>
+        flushSync(() => {
+          active = false;
+          playable = false;
+        }),
+      150
+    );
+  }
+
+  // Clear any in-flight intent timers if the card unmounts mid-delay (no leak).
+  $effect(() => () => {
+    clearTimeout(enterTimer);
+    clearTimeout(leaveTimer);
+  });
+
+  // Pointer intent (HOVER-01). We deliberately do NOT use the declarative
+  // `onpointerenter`/`onpointerleave` attributes: Svelte 5 defers attaching
+  // pointer/touch/wheel listeners to a microtask (a Chrome cloneNode workaround),
+  // so a hover that fires before that microtask — including the very first frame
+  // after mount — would be missed. Instead we register ONE document-level
+  // CAPTURE listener synchronously at component init. Capture phase reaches the
+  // document for every event targeting a descendant (even non-bubbling
+  // pointerenter/pointerleave), so this fires reliably and immediately. We scope
+  // it to THIS card via a per-instance `data-preview-id` rendered on the <a>
+  // (the template renders synchronously, so the attribute is present right away —
+  // unlike `bind:this`, which is assigned in a deferred render effect). Focus
+  // uses the delegated onfocusin/onfocusout below (those attach synchronously).
+  const previewId = `vc-${Math.random().toString(36).slice(2)}`;
+
+  function onDocPointer(event: PointerEvent) {
+    const target = event.target as Element | null;
+    if (!target?.closest?.(`[data-preview-id="${previewId}"]`)) return;
+    if (event.type === 'pointerenter') arm();
+    else disarm();
+  }
+
+  // D-03a: only wire the pointer-intent plumbing (and the data-preview-id marker)
+  // when preview is opt-in. /work grid & /watch rail (preview omitted) add no
+  // document listener. We register synchronously at component init (not in an
+  // $effect) so the capture listener is live before the very first hover — and so
+  // a synchronous test dispatch right after mount is caught. `preview` is fixed
+  // for a card's lifetime (CarouselRow passes a stable value), so reading it once
+  // at init is correct; the warning about capturing the initial value is expected.
+  // svelte-ignore state_referenced_locally
+  if (preview && typeof document !== 'undefined') {
+    document.addEventListener('pointerenter', onDocPointer, true);
+    document.addEventListener('pointerleave', onDocPointer, true);
+    onDestroy(() => {
+      document.removeEventListener('pointerenter', onDocPointer, true);
+      document.removeEventListener('pointerleave', onDocPointer, true);
+    });
+  }
 </script>
 
 <li class={className}>
@@ -49,6 +133,9 @@
     href={`${base}/watch/${video.id}`}
     data-sveltekit-preload-data="hover"
     class="group block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950"
+    data-preview-id={preview ? previewId : undefined}
+    onfocusin={arm}
+    onfocusout={disarm}
   >
     <div class="relative aspect-video overflow-hidden bg-neutral-900">
       <img
@@ -60,6 +147,25 @@
         class:opacity-100={loaded}
         onload={() => (loaded = true)}
       />
+      {#if active}
+        <!--
+          D-08: the iframe element ONLY exists while active — initial render
+          and the preview:false path ship zero iframes (QUAL-03). Absolute
+          inset-0 over the same fixed aspect-video box → no layout shift (D-02).
+          aria-hidden + tabindex=-1 keep the card a single tab stop (D-13).
+        -->
+        <iframe
+          src={buildPreviewUrl(video)}
+          title={video.title}
+          tabindex="-1"
+          aria-hidden="true"
+          allow="autoplay; muted; encrypted-media; picture-in-picture"
+          class="absolute inset-0 h-full w-full border-0 transition-opacity duration-300"
+          class:opacity-0={!playable}
+          class:opacity-100={playable}
+          onload={() => (playable = true)}
+        ></iframe>
+      {/if}
     </div>
     <div class="mt-2 space-y-0.5">
       <CategoryTag category={video.category} />

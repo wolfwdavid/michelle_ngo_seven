@@ -281,7 +281,12 @@ describe('VideoCard — HOVER-01/a11y preview iframe is inert', () => {
   });
 
   it('active preview iframe carries aria-hidden + tabindex=-1, keeps a single <a>, and passes axe', async () => {
-    component = mount(VideoCard, { target: makeHost(), props: { video: reel(), preview: true } });
+    // VideoCard's root is an <li> (it always renders inside a CarouselRow <ul>).
+    // Mount into a real <ul> so axe's listitem rule reflects production nesting,
+    // not the isolated-mount artifact — same idiom as the Phase 4 axe test above.
+    const ul = document.createElement('ul');
+    makeHost().appendChild(ul);
+    component = mount(VideoCard, { target: ul, props: { video: reel(), preview: true } });
     const a = host.querySelector('a');
     expect(a).not.toBeNull();
 
