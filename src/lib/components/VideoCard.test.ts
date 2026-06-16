@@ -1,8 +1,11 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { mount, unmount } from 'svelte';
 import { axe } from 'vitest-axe';
 import VideoCard from './VideoCard.svelte';
 import { getById, type Video } from '$lib/data';
+// RED: ./previewUrl does not exist yet (lands in Plan 06-02). This unresolved
+// import is part of this file's intended Wave 0 failure.
+import { buildPreviewUrl } from './previewUrl';
 
 let host: HTMLElement;
 let component: ReturnType<typeof mount> | undefined;
@@ -24,6 +27,12 @@ function makeHost(): HTMLElement {
 function reel(): Video {
   const v = getById('264677021');
   if (!v) throw new Error('test fixture missing: vimeo:264677021');
+  return v;
+}
+
+function yt(): Video {
+  const v = getById('9Zmw69UZSsI');
+  if (!v) throw new Error('test fixture missing: youtube:9Zmw69UZSsI');
   return v;
 }
 
@@ -168,5 +177,128 @@ describe('VideoCard — Phase 2 additive class prop (UI-SPEC Pitfall 3)', () => 
       props: { video: reel(), class: 'w-64' },
     });
     expect(host.querySelectorAll('a').length).toBe(1);
+  });
+});
+
+// ---------------------------------------------------------------------------
+// Phase 6 Wave 0 (TDD/Nyquist): hover-preview lifecycle contract.
+//
+// These describes are RED until Plan 06-02 adds (a) the `preview` prop, (b) the
+// hover/focus intent timers, and (c) the gated {#if active} iframe — plus the
+// ./previewUrl helper. They pin:
+//   D-08      zero eager iframe even when preview={true} (QUAL-03 non-regression)
+//   HOVER-01  hover + keyboard intent → iframe after ~500ms → teardown on leave
+//   HOVER-02  preview={false} (the reduced-motion/touch path) never arms
+//   a11y      active iframe is inert (aria-hidden, tabindex=-1), single <a> kept
+//
+// The pre-existing GRID-/Phase-2/Phase-4 describes above are untouched — they
+// double as the regression guard that `preview` defaults to OFF (byte-identical
+// output on surfaces that never pass the prop).
+// ---------------------------------------------------------------------------
+
+describe('VideoCard — D-08 zero-eager-iframe gate (preview:true)', () => {
+  it('renders NO iframe before any hover/focus intent, even with preview={true}', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel(), preview: true } });
+    // No event fired → still zero iframes (QUAL-03: initial render ships none).
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+  });
+});
+
+describe('VideoCard — HOVER-01 hover intent lifecycle', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('pointerenter → ~500ms → exactly one iframe with src===buildPreviewUrl; pointerleave → ~150ms → removed', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel(), preview: true } });
+    const a = host.querySelector('a');
+    expect(a).not.toBeNull();
+
+    a!.dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(500);
+
+    const iframes = host.querySelectorAll('iframe');
+    expect(iframes.length).toBe(1);
+    expect(iframes[0]?.getAttribute('src')).toBe(buildPreviewUrl(reel()));
+
+    a!.dispatchEvent(new Event('pointerleave', { bubbles: true }));
+    vi.advanceTimersByTime(150);
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+  });
+});
+
+describe('VideoCard — HOVER-01 keyboard-focus parity', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('focusin → ~500ms → one iframe; focusout → ~150ms → removed (operable without a mouse)', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: yt(), preview: true } });
+    const a = host.querySelector('a');
+    expect(a).not.toBeNull();
+
+    a!.dispatchEvent(new FocusEvent('focusin', { bubbles: true }));
+    vi.advanceTimersByTime(500);
+    expect(host.querySelectorAll('iframe').length).toBe(1);
+
+    a!.dispatchEvent(new FocusEvent('focusout', { bubbles: true }));
+    vi.advanceTimersByTime(150);
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+  });
+});
+
+describe('VideoCard — HOVER-02 preview:false never arms', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('pointerenter with preview:false advances 1000ms and still mounts zero iframes', () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel(), preview: false } });
+    const a = host.querySelector('a');
+    expect(a).not.toBeNull();
+
+    a!.dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(1000);
+    expect(host.querySelectorAll('iframe').length).toBe(0);
+  });
+});
+
+describe('VideoCard — HOVER-01/a11y preview iframe is inert', () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+  });
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('active preview iframe carries aria-hidden + tabindex=-1, keeps a single <a>, and passes axe', async () => {
+    component = mount(VideoCard, { target: makeHost(), props: { video: reel(), preview: true } });
+    const a = host.querySelector('a');
+    expect(a).not.toBeNull();
+
+    a!.dispatchEvent(new Event('pointerenter', { bubbles: true }));
+    vi.advanceTimersByTime(500);
+
+    const iframe = host.querySelector('iframe');
+    expect(iframe).not.toBeNull();
+    expect(iframe?.getAttribute('aria-hidden')).toBe('true');
+    expect(iframe?.getAttribute('tabindex')).toBe('-1');
+    // The preview must NOT introduce a second tab stop / nested anchor (D-13).
+    expect(host.querySelectorAll('a').length).toBe(1);
+
+    // axe proves STRUCTURE only; contrast is excluded (jsdom) and iframes ignored.
+    vi.useRealTimers();
+    expect(
+      await axe(host, { rules: { 'color-contrast': { enabled: false } }, iframes: false })
+    ).toHaveNoViolations();
   });
 });
