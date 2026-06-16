@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: complete
-stopped_at: Phase 05 complete — DEPL-03 apex cutover dropped (staying on GitHub Pages)
-last_updated: "2026-06-16T13:20:00.000Z"
+status: unknown
+stopped_at: Milestone v1.0 complete — live on GitHub Pages; apex cutover dropped by user decision
+last_updated: "2026-06-16T15:53:07.335Z"
 progress:
   total_phases: 5
   completed_phases: 5
@@ -16,10 +16,10 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-14)
+See: .planning/PROJECT.md (updated 2026-06-16)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** Phase 05 — deploy
+**Current focus:** v1.0 MVP shipped — planning next milestone (`/gsd:new-milestone`)
 
 ## Current Position
 

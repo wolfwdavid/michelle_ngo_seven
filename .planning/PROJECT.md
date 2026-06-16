@@ -24,10 +24,11 @@ The front page must present Michelle's body of work as an immediately browsable,
 - ✓ Contact page — info-only cinematic band, no form (PAGE-04) — Phase 3
 - ✓ Responsive reflow at 375/768/1280 with no horizontal overflow; AA-contrast text via semantic `--color-muted` token (QUAL-01, QUAL-02) — Phase 4
 - ✓ Keyboard-navigable: skip-link + single `<main>` landmark, visible focus rings, operable carousels/chips; lazy embeds with preconnect/dns-prefetch hints (QUAL-02, QUAL-03) — Phase 4
+- ✓ Static prerendered `adapter-static` build deployed to GitHub Pages via push-to-`main` CI; live + verified at `https://wolfwdavid.github.io/michelle_ngo_seven/` (DEPL-01, DEPL-02) — Phase 5
 
 ### Active
 
-- ✓ Deploys to GitHub Pages, live + verified at `https://wolfwdavid.github.io/michelle_ngo_seven/` (DEPL-01/02) — Phase 5
+_v1.0 MVP shipped. No active requirements — next milestone goals TBD (candidates in v2 backlog: hover-preview autoplay, "continue watching" rail, ambient video hero, catalog search). Start with `/gsd:new-milestone`._
 
 ### Out of Scope
 
