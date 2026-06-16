@@ -2,15 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Hover Preview
-status: planning
-stopped_at: Phase 6 context gathered
-last_updated: "2026-06-16T18:47:29.545Z"
-last_activity: 2026-06-16 — v1.1 roadmap created; all 4 HOVER reqs mapped to Phase 6
+status: unknown
+stopped_at: Completed 06-01-PLAN.md
+last_updated: "2026-06-16T19:52:19.943Z"
 progress:
   total_phases: 1
   completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
+  total_plans: 3
+  completed_plans: 1
 ---
 
 # Project State
@@ -20,19 +19,12 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-16)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** v1.1 Hover Preview — Phase 6 roadmapped, ready to plan
+**Current focus:** Phase 06 — hover-preview
 
 ## Current Position
 
-Milestone: v1.1 Hover Preview — roadmap created
-Phase: 6 — Hover Preview (defined, ready to plan)
-Plan: — (none yet)
-Status: Ready to plan Phase 6
-Last activity: 2026-06-16 — v1.1 roadmap created; all 4 HOVER reqs mapped to Phase 6
-
-Next: `/gsd:plan-phase 6`
-
-(v1.0 MVP shipped + live at https://wolfwdavid.github.io/michelle_ngo_seven/)
+Phase: 06 (hover-preview) — EXECUTING
+Plan: 2 of 3
 
 ## Performance Metrics
 
@@ -70,6 +62,7 @@ Next: `/gsd:plan-phase 6`
 | Phase 04 P05 | 12 | 4 tasks | 2 files |
 | Phase 05 P01 | 16 | 3 tasks | 3 files |
 | Phase 05 P02 | 3 | 2 tasks | 1 files |
+| Phase 06 P01 | 4 | 3 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -105,6 +98,7 @@ Recent decisions affecting current work:
 - [Phase 05]: test-asset-paths.mjs uses recursive readdirSync traversal (covers 71 nested HTML files) rather than shell glob; apex-relative ./_app/ hrefs asserted at build time
 - [Phase 05]: Branch renamed master→main and remote connected to wolfwdavid/michelle_ngo_seven; Pages enabled with build_type=workflow
 - [Phase 05]: DEPL-03 apex cutover DROPPED (final). michellengo.net apex DNS is locked by WordPress.com; user chose to keep the site permanently on the github.io project URL. BASE_PATH='/michelle_ngo_seven', CNAME stripped from artifact. Switch-back machinery retained.
+- [Phase 06]: Wave 0 RED tests pin HOVER-01..04 + D-08: previewUrl.test.ts (muted-autoplay URL contract), VideoCard preview lifecycle (fake-timer 500/150ms intent), CarouselRow capability gating with per-query matchMedia stub + load-bearing positive control
 
 ### Pending Todos
 
@@ -120,6 +114,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-16T18:47:29.542Z
-Stopped at: Phase 6 context gathered
-Resume file: .planning/phases/06-hover-preview/06-CONTEXT.md
+Last session: 2026-06-16T19:52:03.590Z
+Stopped at: Completed 06-01-PLAN.md
+Resume file: None

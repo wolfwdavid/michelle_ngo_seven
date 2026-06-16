@@ -38,7 +38,7 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
   5. Every hover/focus preview is muted — no audio plays anywhere on the home page; sound is reachable only on the dedicated watch page (HOVER-04).
   6. The initial home render still ships ZERO eager iframes — previews are instantiated only on hover/focus intent — preserving the v1.0 QUAL-03 LCP / scroll-jank guarantee (non-regression).
 **Plans**: 3 plans
-- [ ] 06-01-PLAN.md — Wave 0: author failing tests (previewUrl.test.ts + VideoCard/CarouselRow extensions) pinning HOVER-01..04 + D-08
+- [x] 06-01-PLAN.md — Wave 0: author failing tests (previewUrl.test.ts + VideoCard/CarouselRow extensions) pinning HOVER-01..04 + D-08
 - [ ] 06-02-PLAN.md — Wave 1: previewUrl.ts muted-autoplay builder + VideoCard additive preview prop, intent timers, gated iframe
 - [ ] 06-03-PLAN.md — Wave 2: CarouselRow capability/reduced-motion gate → preview prop, home preconnect warm-up, human verify
 
