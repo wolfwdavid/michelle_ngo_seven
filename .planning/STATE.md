@@ -19,13 +19,17 @@ progress:
 See: .planning/PROJECT.md (updated 2026-06-16)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** v1.0 MVP shipped — planning next milestone (`/gsd:new-milestone`)
+**Current focus:** v1.1 Hover Preview — defining requirements
 
 ## Current Position
 
-Phase: 05 (deploy) — COMPLETE
-Plan: 3 of 3 (DEPL-03 apex cutover dropped — site stays on GitHub Pages github.io URL)
-Milestone v1.0: COMPLETE — live at https://wolfwdavid.github.io/michelle_ngo_seven/
+Milestone: v1.1 Hover Preview — STARTED (defining requirements)
+Phase: Not started (defining requirements)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-06-16 — Milestone v1.1 started (Hover Preview)
+
+(v1.0 MVP shipped + live at https://wolfwdavid.github.io/michelle_ngo_seven/)
 
 ## Performance Metrics
 

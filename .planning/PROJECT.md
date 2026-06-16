@@ -8,6 +8,18 @@ A new SvelteKit static website that replaces https://michellengo.net/ — the po
 
 The front page must present Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows — a visitor lands and can scan and play her films within seconds. If everything else fails, the carousel home must work.
 
+## Current Milestone: v1.1 Hover Preview
+
+**Goal:** Carousel cards come alive — hovering a card lazy-loads and muted-autoplays its real Vimeo/YouTube embed, giving the home page a YouTube-style "preview on hover" feel without sacrificing the v1.0 accessibility and performance guarantees.
+
+**Target features:**
+- Lazy-instantiate the real (muted, autoplaying) Vimeo/YouTube embed on a card after a short hover/focus delay; reuses `videos.json`, no new media assets
+- Honor `prefers-reduced-motion` — no autoplay/animation for users who opt out
+- Touch / no-hover devices fall back gracefully: tap still navigates to the watch page, no broken or stuck preview state
+- Previews are always muted (sound only on the watch page)
+
+**Non-regression constraint (carried from v1.0):** hover previews must not regress the QUAL-03 LCP / scroll-jank guarantee — the initial render still ships zero eager iframes.
+
 ## Requirements
 
 ### Validated
@@ -28,7 +40,12 @@ The front page must present Michelle's body of work as an immediately browsable,
 
 ### Active
 
-_v1.0 MVP shipped. No active requirements — next milestone goals TBD (candidates in v2 backlog: hover-preview autoplay, "continue watching" rail, ambient video hero, catalog search). Start with `/gsd:new-milestone`._
+<!-- v1.1 Hover Preview — see REQUIREMENTS.md for REQ-IDs -->
+
+- [ ] Hovering/focusing a carousel card lazy-loads and muted-autoplays its real Vimeo/YouTube embed after a short delay (HOVER-01)
+- [ ] Preview respects `prefers-reduced-motion` — no autoplay when the user opts out (HOVER-02)
+- [ ] Touch / no-hover devices fall back to tap-navigates with no broken preview state (HOVER-03)
+- [ ] Previews are always muted; audio only on the watch page (HOVER-04)
 
 ### Out of Scope
 
@@ -86,4 +103,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-16 after Phase 5 (Deploy) — live on GitHub Pages; apex cutover dropped by user decision*
+*Last updated: 2026-06-16 — started milestone v1.1 (Hover Preview)*
