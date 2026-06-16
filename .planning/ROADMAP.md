@@ -37,7 +37,11 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
   4. On touch / no-hover devices, a tap navigates straight to the watch page with no preview instantiated and no stuck or visually broken preview state left behind (HOVER-03).
   5. Every hover/focus preview is muted — no audio plays anywhere on the home page; sound is reachable only on the dedicated watch page (HOVER-04).
   6. The initial home render still ships ZERO eager iframes — previews are instantiated only on hover/focus intent — preserving the v1.0 QUAL-03 LCP / scroll-jank guarantee (non-regression).
-**Plans**: TBD
+**Plans**: 3 plans
+- [ ] 06-01-PLAN.md — Wave 0: author failing tests (previewUrl.test.ts + VideoCard/CarouselRow extensions) pinning HOVER-01..04 + D-08
+- [ ] 06-02-PLAN.md — Wave 1: previewUrl.ts muted-autoplay builder + VideoCard additive preview prop, intent timers, gated iframe
+- [ ] 06-03-PLAN.md — Wave 2: CarouselRow capability/reduced-motion gate → preview prop, home preconnect warm-up, human verify
+
 
 ## Progress
 
@@ -48,4 +52,4 @@ Full details: [milestones/v1.0-ROADMAP.md](milestones/v1.0-ROADMAP.md)
 | 3. Watch & Pages | v1.0 | 3/3 | Complete | 2026-06-15 |
 | 4. Responsive & Accessibility | v1.0 | 5/5 | Complete | 2026-06-15 |
 | 5. Deploy | v1.0 | 3/3 | Complete | 2026-06-16 |
-| 6. Hover Preview | v1.1 | 0/? | Not started | - |
+| 6. Hover Preview | v1.1 | 0/3 | Planned | - |
