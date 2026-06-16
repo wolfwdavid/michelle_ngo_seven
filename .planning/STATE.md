@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-stopped_at: Completed 05-02-PLAN.md
-last_updated: "2026-06-15T19:31:58.380Z"
+status: complete
+stopped_at: Phase 05 complete — DEPL-03 apex cutover dropped (staying on GitHub Pages)
+last_updated: "2026-06-16T13:20:00.000Z"
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 17
-  completed_plans: 16
+  completed_plans: 17
 ---
 
 # Project State
@@ -23,8 +23,9 @@ See: .planning/PROJECT.md (updated 2026-06-14)
 
 ## Current Position
 
-Phase: 05 (deploy) — EXECUTING
-Plan: 3 of 3
+Phase: 05 (deploy) — COMPLETE
+Plan: 3 of 3 (DEPL-03 apex cutover dropped — site stays on GitHub Pages github.io URL)
+Milestone v1.0: COMPLETE — live at https://wolfwdavid.github.io/michelle_ngo_seven/
 
 ## Performance Metrics
 
@@ -96,6 +97,7 @@ Recent decisions affecting current work:
 - [Phase 05]: robots.txt blanket Disallow: / replaced with Allow: / + Sitemap directive pointing at https://michellengo.net/sitemap.xml — apex domain replaces live indexed portfolio
 - [Phase 05]: test-asset-paths.mjs uses recursive readdirSync traversal (covers 71 nested HTML files) rather than shell glob; apex-relative ./_app/ hrefs asserted at build time
 - [Phase 05]: Branch renamed master→main and remote connected to wolfwdavid/michelle_ngo_seven; Pages enabled with build_type=workflow
+- [Phase 05]: DEPL-03 apex cutover DROPPED (final). michellengo.net apex DNS is locked by WordPress.com; user chose to keep the site permanently on the github.io project URL. BASE_PATH='/michelle_ngo_seven', CNAME stripped from artifact. Switch-back machinery retained.
 
 ### Pending Todos
 
@@ -111,6 +113,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-15T19:31:58.374Z
-Stopped at: Completed 05-02-PLAN.md
+Last session: 2026-06-16T13:20:00.000Z
+Stopped at: Milestone v1.0 complete — live on GitHub Pages; apex cutover dropped by user decision
 Resume file: None

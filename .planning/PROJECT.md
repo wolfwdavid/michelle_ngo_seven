@@ -2,7 +2,7 @@
 
 ## What This Is
 
-A new SvelteKit static website that replaces https://michellengo.net/ — the portfolio for filmmaker/director Michelle Ngo. The signature of this build is a **YouTube-style front page**: Michelle's work organized into horizontal, scrollable carousel rows grouped by category (PBS, Promos & Trailers, Branded Content, Documentary/Short, Reel, Personal/Tribute, Educational/Nonprofit, Other). It is hosted on GitHub Pages at the custom domain `michellengo.net`.
+A new SvelteKit static website that replaces https://michellengo.net/ — the portfolio for filmmaker/director Michelle Ngo. The signature of this build is a **YouTube-style front page**: Michelle's work organized into horizontal, scrollable carousel rows grouped by category (PBS, Promos & Trailers, Branded Content, Documentary/Short, Reel, Personal/Tribute, Educational/Nonprofit, Other). It is hosted on GitHub Pages at `https://wolfwdavid.github.io/michelle_ngo_seven/`.
 
 ## Core Value
 
@@ -27,7 +27,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 
 ### Active
 
-- [ ] Deploys to GitHub Pages at custom domain `michellengo.net` (CNAME, root base path)
+- ✓ Deploys to GitHub Pages, live + verified at `https://wolfwdavid.github.io/michelle_ngo_seven/` (DEPL-01/02) — Phase 5
 
 ### Out of Scope
 
@@ -35,6 +35,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 - CMS / backend — static site only
 - User accounts, comments, or any dynamic server features — it's a portfolio
 - Cinematic full-bleed scroll-snap reel as the primary home (that's _three's model; _seven is card-carousel-first)
+- Custom apex domain `michellengo.net` cutover (DEPL-03) — dropped; site lives permanently on the github.io project URL. Apex DNS is locked by WordPress.com and the user chose to stay on GitHub Pages. Switch-back machinery (`BASE_PATH` toggle + committed `static/CNAME`) is retained for optionality.
 
 ## Context
 
@@ -48,7 +49,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 ## Constraints
 
 - **Tech stack**: SvelteKit + Svelte 5 + Tailwind v4 + `adapter-static` — match `_four` so forked components/data work without rewrites.
-- **Hosting**: GitHub Pages — fully static prerendered output; root base path for custom domain `michellengo.net`.
+- **Hosting**: GitHub Pages — fully static prerendered output; `BASE_PATH='/michelle_ngo_seven'` for the github.io project URL.
 - **Content**: Reuse curated `videos.json`; do not rebuild the catalog from scratch in v1.
 - **Compatibility**: Embeds are Vimeo + YouTube iframes — must lazy-load and not block carousel scroll/LCP.
 
@@ -64,7 +65,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 | Include About, Work, Press, Contact pages | Standard filmmaker-portfolio surface; some already scaffolded in _four | ✓ Done — shared `PageTitleBand`, /work category-chip filter, watch page verified (Phase 3) |
 | Raise TopNav inline-nav breakpoint `sm`→`lg` | 8 long category names (~877px) overflowed the 640–879px tablet band; MobileMenu now covers it until ≥1024px | ✓ Good — caught by Playwright reflow walk, 0 overflow at 768px after fix (Phase 4) |
 | One semantic `--color-muted` token (oklch 0.72, ~7.82:1) | Replace ad-hoc `text-neutral-500` (~4.0:1, fails AA) with one AA-safe muted token | ✓ Good — swept across VideoCard/Footer/TopNav/PBS, all text ≥7.48:1 (Phase 4) |
-| Custom domain `michellengo.net` via CNAME | It is directly replacing that live site | — Pending |
+| Stay on GitHub Pages github.io URL; drop apex `michellengo.net` cutover | Apex DNS is locked by WordPress.com (authoritative NS = wordpress.com); user chose to keep the site on the github.io project URL rather than move DNS | ✓ Final — live + verified at `wolfwdavid.github.io/michelle_ngo_seven/`; switch-back kept via `BASE_PATH` toggle (Phase 5) |
 
 ## Evolution
 
@@ -84,4 +85,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-15 after Phase 4 (Responsive & Accessibility) complete*
+*Last updated: 2026-06-16 after Phase 5 (Deploy) — live on GitHub Pages; apex cutover dropped by user decision*
