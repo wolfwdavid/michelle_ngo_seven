@@ -1,8 +1,14 @@
-name: Deploy to GitHub Pages (michelle_ngo_seven — apex / root base path)
+name: Deploy to GitHub Pages (michelle_ngo_seven)
 
-# Single deploy workflow: push to main → build at root base path (BASE_PATH='')
-# → deploy to GitHub Pages at the custom domain michellengo.net.
-# No subpath staging workflow: _seven serves directly at the apex domain.
+# Push to main → build → deploy to GitHub Pages.
+#
+# DEPLOY TARGET TOGGLE: the build job's `BASE_PATH` env controls where the site serves.
+#   - '/michelle_ngo_seven'  → github.io project-pages preview (current). The workflow strips
+#                              CNAME from the artifact so the github.io URL serves directly.
+#   - ''                     → apex custom domain michellengo.net (root base path). Keeps
+#                              static/CNAME in the artifact so GitHub applies the custom domain.
+# To go live on the apex domain later: set BASE_PATH to '' below (static/CNAME is still
+# committed), push, then point DNS at GitHub and set the Pages custom domain.
 on:
   push:
     branches: [main]
@@ -20,6 +26,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      # DEPLOY TARGET TOGGLE (see header). '/michelle_ngo_seven' = github.io preview; '' = apex domain.
+      BASE_PATH: '/michelle_ngo_seven'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -38,15 +47,20 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Build (apex — root base path, BASE_PATH unset)
-        env:
-          BASE_PATH: ''
+      - name: Build (BASE_PATH from job env — see deploy target toggle)
         run: pnpm build
 
-      - name: Verify CNAME in build artifact
+      - name: Configure custom domain (CNAME)
         run: |
-          test -f build/CNAME || (echo "build/CNAME missing — DEPL-03 CNAME assertion not in artifact" && exit 1)
-          echo "build/CNAME content: $(cat build/CNAME)"
+          if [ -z "$BASE_PATH" ]; then
+            # Apex mode: GitHub applies the custom domain from the artifact CNAME.
+            test -f build/CNAME || (echo "build/CNAME missing — apex deploy needs static/CNAME" && exit 1)
+            echo "Apex deploy — CNAME: $(cat build/CNAME)"
+          else
+            # Subpath preview mode: strip CNAME so the github.io URL serves directly (no redirect).
+            rm -f build/CNAME
+            echo "Subpath preview ($BASE_PATH) — CNAME stripped; serving at the github.io URL"
+          fi
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
