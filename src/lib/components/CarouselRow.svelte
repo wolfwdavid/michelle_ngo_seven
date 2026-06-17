@@ -41,6 +41,10 @@
   let scrollWidth = $state(0);
   let clientWidth = $state(0);
   let reduceMotion = $state(false);
+  // Phase 6 (HOVER-02/03 / D-06/D-07): hover-capability + reduced-motion gate the
+  // card preview prop. SSR/prerender + touch default false → no preview wiring,
+  // no eager iframe (D-08). Read inside the existing $effect (no second detector).
+  let hoverCapable = $state(false);
 
   // Overflow only exists once content exceeds the viewport. Until measured
   // (clientWidth 0 on server / first paint) treat as "no overflow" so we don't
@@ -48,6 +52,11 @@
   let hasOverflow = $derived(scrollWidth > clientWidth + 1);
   let atStart = $derived(scrollLeft <= 1);
   let atEnd = $derived(scrollLeft + clientWidth >= scrollWidth - 1);
+
+  // Preview opt-in: only hover-capable, fine-pointer, non-reduced-motion devices.
+  // Server/prerender/touch default false → VideoCard receives preview=false → no
+  // intent wiring, no iframe ever (HOVER-02 reduced-motion; HOVER-03 touch; D-08).
+  let canPreview = $derived(hoverCapable && !reduceMotion);
 
   function measure() {
     if (!track) return;
@@ -60,6 +69,7 @@
   $effect(() => {
     if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
       reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      hoverCapable = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     }
     measure();
   });
@@ -158,6 +168,7 @@
         <VideoCard
           {video}
           eager={eager && idx < 5}
+          preview={canPreview}
           class="snap-start shrink-0 w-[70vw] sm:w-64 md:w-72 lg:w-80"
         />
       {/each}

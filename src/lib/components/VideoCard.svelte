@@ -110,15 +110,19 @@
     else disarm();
   }
 
-  // D-03a: only wire the pointer-intent plumbing (and the data-preview-id marker)
-  // when preview is opt-in. /work grid & /watch rail (preview omitted) add no
-  // document listener. We register synchronously at component init (not in an
-  // $effect) so the capture listener is live before the very first hover — and so
-  // a synchronous test dispatch right after mount is caught. `preview` is fixed
-  // for a card's lifetime (CarouselRow passes a stable value), so reading it once
-  // at init is correct; the warning about capturing the initial value is expected.
-  // svelte-ignore state_referenced_locally
-  if (preview && typeof document !== 'undefined') {
+  // D-03a / HOVER-03: register the capture listener synchronously at init so it is
+  // live before the very first hover (and before a synchronous test dispatch right
+  // after mount). We do NOT gate registration on the init value of `preview`:
+  // CarouselRow computes its `canPreview` boolean inside a post-mount $effect, so
+  // a card legitimately mounts with preview=false and flips to true once the
+  // hover-capability/reduced-motion media queries are read. The behavior gate lives
+  // in arm() (`if (!preview) return`), which reads the CURRENT reactive prop — so a
+  // reduced-motion/touch card (preview stays false) never arms, while a capable card
+  // (preview becomes true) arms on the next hover. The data-preview-id marker is
+  // likewise always rendered so closest() can scope the handler to this card.
+  // The listener is a no-op on surfaces that never enable preview (/work, /watch):
+  // arm() early-returns, so no iframe is ever mounted there (byte-identical output).
+  if (typeof document !== 'undefined') {
     document.addEventListener('pointerenter', onDocPointer, true);
     document.addEventListener('pointerleave', onDocPointer, true);
     onDestroy(() => {

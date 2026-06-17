@@ -26,6 +26,14 @@
     name="description"
     content="Filmmaker and producer Michelle Ngo. PBS American Portrait, HBO Max, HBO, Hulu, U2 Sphere broadcast credits. Watch the reel."
   />
+  <!-- Phase 6 (D-10 mirror): warm the player origins so the first card hover-preview
+       connects fast. Hints ONLY — they ship NO iframe and do not violate D-08's
+       zero-eager-iframe guarantee. crossorigin is required (else a wasted 2nd
+       connection); absolute origins are not base-path affected (do not prefix base). -->
+  <link rel="preconnect" href="https://player.vimeo.com" crossorigin="" />
+  <link rel="dns-prefetch" href="https://player.vimeo.com" />
+  <link rel="preconnect" href="https://www.youtube.com" crossorigin="" />
+  <link rel="dns-prefetch" href="https://www.youtube.com" />
 </svelte:head>
 
 <HeroPoster />
