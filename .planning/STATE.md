@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Hover Preview
 status: unknown
-stopped_at: Completed 06-02-PLAN.md
-last_updated: "2026-06-16T20:15:43.977Z"
+stopped_at: Completed 06-03-PLAN.md (human-verify approved); Phase 06 ready for verification
+last_updated: "2026-06-17T20:23:20.151Z"
 progress:
   total_phases: 1
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
+  completed_plans: 3
 ---
 
 # Project State
@@ -64,6 +64,7 @@ Plan: 3 of 3
 | Phase 05 P02 | 3 | 2 tasks | 1 files |
 | Phase 06 P01 | 4 | 3 tasks | 3 files |
 | Phase 06 P02 | 20 | 2 tasks | 4 files |
+| Phase 06 P03 | 4 | 2 tasks | 3 files |
 
 ## Accumulated Context
 
@@ -101,6 +102,7 @@ Recent decisions affecting current work:
 - [Phase 05]: DEPL-03 apex cutover DROPPED (final). michellengo.net apex DNS is locked by WordPress.com; user chose to keep the site permanently on the github.io project URL. BASE_PATH='/michelle_ngo_seven', CNAME stripped from artifact. Switch-back machinery retained.
 - [Phase 06]: Wave 0 RED tests pin HOVER-01..04 + D-08: previewUrl.test.ts (muted-autoplay URL contract), VideoCard preview lifecycle (fake-timer 500/150ms intent), CarouselRow capability gating with per-query matchMedia stub + load-bearing positive control
 - [Phase 06]: Pointer intent via synchronous document-capture listener (Svelte 5 defers declarative pointer* attachment to a microtask); focus via delegated handlers; flushSync in intent timers so {#if active} iframe mounts in-tick
+- [Phase 06]: 06-03: Co-locate hover-capability read in CarouselRow's existing reduced-motion $effect (single detector, D-06); canPreview = hoverCapable && !reduceMotion threaded as preview={canPreview} per card. VideoCard plumbing made tolerant of a post-mount preview false->true flip (always-on capture listener + reactive data-preview-id marker).
 
 ### Pending Todos
 
@@ -116,6 +118,6 @@ None yet.
 
 ## Session Continuity
 
-Last session: 2026-06-16T20:15:43.973Z
-Stopped at: Completed 06-02-PLAN.md
+Last session: 2026-06-17T20:23:20.147Z
+Stopped at: Completed 06-03-PLAN.md (human-verify approved); Phase 06 ready for verification
 Resume file: None
