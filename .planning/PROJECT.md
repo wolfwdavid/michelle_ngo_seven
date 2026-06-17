@@ -37,15 +37,17 @@ The front page must present Michelle's body of work as an immediately browsable,
 - ✓ Responsive reflow at 375/768/1280 with no horizontal overflow; AA-contrast text via semantic `--color-muted` token (QUAL-01, QUAL-02) — Phase 4
 - ✓ Keyboard-navigable: skip-link + single `<main>` landmark, visible focus rings, operable carousels/chips; lazy embeds with preconnect/dns-prefetch hints (QUAL-02, QUAL-03) — Phase 4
 - ✓ Static prerendered `adapter-static` build deployed to GitHub Pages via push-to-`main` CI; live + verified at `https://wolfwdavid.github.io/michelle_ngo_seven/` (DEPL-01, DEPL-02) — Phase 5
+- ✓ Hovering/focusing a carousel card lazy-instantiates and muted-autoplays its real Vimeo/YouTube embed after a short intent delay; pointer-away/blur tears it down and restores the poster (HOVER-01) — Phase 6
+- ✓ Preview respects `prefers-reduced-motion` — no autoplay/motion when the user opts out; click still navigates (HOVER-02) — Phase 6
+- ✓ Touch / no-hover devices fall back to tap-navigates with no preview instantiated and no broken state (HOVER-03) — Phase 6
+- ✓ Previews are always muted; audio only on the watch page (HOVER-04) — Phase 6
+- ✓ Non-regression held: initial home render still ships ZERO eager iframes — previews instantiate only on hover/focus intent (QUAL-03 / D-08) — Phase 6
 
 ### Active
 
-<!-- v1.1 Hover Preview — see REQUIREMENTS.md for REQ-IDs -->
+<!-- v1.1 Hover Preview complete — all HOVER reqs validated in Phase 6 -->
 
-- [ ] Hovering/focusing a carousel card lazy-loads and muted-autoplays its real Vimeo/YouTube embed after a short delay (HOVER-01)
-- [ ] Preview respects `prefers-reduced-motion` — no autoplay when the user opts out (HOVER-02)
-- [ ] Touch / no-hover devices fall back to tap-navigates with no broken preview state (HOVER-03)
-- [ ] Previews are always muted; audio only on the watch page (HOVER-04)
+- (none — v1.1 Hover Preview requirements all validated)
 
 ### Out of Scope
 
@@ -103,4 +105,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-16 — started milestone v1.1 (Hover Preview)*
+*Last updated: 2026-06-17 — Phase 6 complete; v1.1 Hover Preview requirements (HOVER-01..04) all validated, zero-eager-iframe non-regression held*
