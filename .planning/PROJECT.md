@@ -2,23 +2,25 @@
 
 ## What This Is
 
-A new SvelteKit static website that replaces https://michellengo.net/ — the portfolio for filmmaker/director Michelle Ngo. The signature of this build is a **YouTube-style front page**: Michelle's work organized into horizontal, scrollable carousel rows grouped by category (PBS, Promos & Trailers, Branded Content, Documentary/Short, Reel, Personal/Tribute, Educational/Nonprofit, Other). It is hosted on GitHub Pages at `https://wolfwdavid.github.io/michelle_ngo_seven/`.
+A SvelteKit static website for filmmaker/director Michelle Ngo. The signature of this build is a **YouTube-style front page**: Michelle's work organized into horizontal, scrollable carousel rows grouped by category (PBS, Promos & Trailers, Branded Content, Documentary/Short, Reel, Personal/Tribute, Educational/Nonprofit, Other), where hovering or keyboard-focusing a card lazy-loads a muted-autoplaying preview of that video's real Vimeo/YouTube embed. It is hosted on GitHub Pages at `https://wolfwdavid.github.io/michelle_ngo_seven/`.
 
 ## Core Value
 
 The front page must present Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows — a visitor lands and can scan and play her films within seconds. If everything else fails, the carousel home must work.
 
-## Current Milestone: v1.1 Hover Preview
+## Current State
 
-**Goal:** Carousel cards come alive — hovering a card lazy-loads and muted-autoplays its real Vimeo/YouTube embed, giving the home page a YouTube-style "preview on hover" feel without sacrificing the v1.0 accessibility and performance guarantees.
+**Shipped:** v1.0 MVP (2026-06-16) + v1.1 Hover Preview (2026-06-17). Both live and verified at `https://wolfwdavid.github.io/michelle_ngo_seven/`.
 
-**Target features:**
-- Lazy-instantiate the real (muted, autoplaying) Vimeo/YouTube embed on a card after a short hover/focus delay; reuses `videos.json`, no new media assets
-- Honor `prefers-reduced-motion` — no autoplay/animation for users who opt out
-- Touch / no-hover devices fall back gracefully: tap still navigates to the watch page, no broken or stuck preview state
-- Previews are always muted (sound only on the watch page)
+- **v1.0 MVP** — Clean `_four`→`_seven` fork redesigned into a YouTube-style carousel home; source-agnostic lazy watch page + About/Work/Press/Contact; AA-contrast + keyboard accessibility; static `adapter-static` build on GitHub Pages CI.
+- **v1.1 Hover Preview** — Hovering or keyboard-focusing a carousel card lazy-instantiates that video's real muted-autoplaying Vimeo/YouTube embed after a short intent delay, with reduced-motion / touch / mute guardrails and the v1.0 zero-eager-iframe LCP guarantee held.
 
-**Non-regression constraint (carried from v1.0):** hover previews must not regress the QUAL-03 LCP / scroll-jank guarantee — the initial render still ships zero eager iframes.
+## Next Milestone
+
+No active milestone. Run `/gsd:new-milestone` to scope the next one. Candidate directions captured for later (see archived v1.1 requirements):
+- **Home enhancements** — "continue watching" / recently-viewed rail; cinematic ambient video hero (borrow `_three`'s `HeroAmbient`/`ReelStage`)
+- **Discovery** — catalog search; featured / pinned work on home
+- **Content** — top up `videos.json` if catalog gaps surface
 
 ## Requirements
 
@@ -59,7 +61,8 @@ The front page must present Michelle's body of work as an immediately browsable,
 
 ## Context
 
-- **Greenfield repo** at `michelle_ngo_websites/michelle_ngo_seven` (empty, git initialized). Remote: https://github.com/wolfwdavid/michelle_ngo_seven.git
+- **Current state:** Two milestones shipped (v1.0 MVP + v1.1 Hover Preview), both live on GitHub Pages. Stack: SvelteKit 2.59 / Svelte 5.55 / Tailwind v4 / `adapter-static`, pnpm. Test suite 251/251 GREEN (ui project); `pnpm check` 0 errors; prerender build green (56 watch + 8 work + 70-URL sitemap, 0 eager iframes). Repo: https://github.com/wolfwdavid/michelle_ngo_seven (default branch `main`).
+- **Repo origin** at `michelle_ngo_websites/michelle_ngo_seven`. Remote: https://github.com/wolfwdavid/michelle_ngo_seven.git
 - **Forking `michelle_ngo_four`** as the base: SvelteKit 2.59 + Svelte 5.55 + Tailwind v4, `adapter-static`, `videos.json` (8 categories, Zod-validated), `VideoCard`/`HeroPoster`/`TopNav`/`MobileMenu`/`Footer`/`CategoryTag`/`ContactBlock` components, OKLCH category color tokens, and working GitHub Pages deploy workflows. The home page is the main thing being redesigned.
 - **Sibling references:** `_three` (advanced — cinematic hero, `ReelStage` scroll-snap, self-hosted fonts, deep validation/sync) and `_two` (46 projects, 5 categories) are available to borrow patterns/assets from.
 - **Design inspiration:** isotopefilms.com, yvonnerusso.com/press, samhendi.com — clean, cinematic filmmaker/director portfolios.
@@ -86,6 +89,7 @@ The front page must present Michelle's body of work as an immediately browsable,
 | Raise TopNav inline-nav breakpoint `sm`→`lg` | 8 long category names (~877px) overflowed the 640–879px tablet band; MobileMenu now covers it until ≥1024px | ✓ Good — caught by Playwright reflow walk, 0 overflow at 768px after fix (Phase 4) |
 | One semantic `--color-muted` token (oklch 0.72, ~7.82:1) | Replace ad-hoc `text-neutral-500` (~4.0:1, fails AA) with one AA-safe muted token | ✓ Good — swept across VideoCard/Footer/TopNav/PBS, all text ≥7.48:1 (Phase 4) |
 | Stay on GitHub Pages github.io URL; drop apex `michellengo.net` cutover | Apex DNS is locked by WordPress.com (authoritative NS = wordpress.com); user chose to keep the site on the github.io project URL rather than move DNS | ✓ Final — live + verified at `wolfwdavid.github.io/michelle_ngo_seven/`; switch-back kept via `BASE_PATH` toggle (Phase 5) |
+| Hover preview as an additive `preview` prop, gated at `CarouselRow`, never at module scope | Keep forked `VideoCard` backward-compatible and SSR/prerender-safe; single capability detector (`hoverCapable && !reduceMotion`) co-located in the existing `$effect`, defaulting `false` so touch/SSR ship no preview | ✓ Good — `{#if active}` gated single muted iframe, zero eager iframes held, 251/251 tests, human-verified (Phase 6) |
 
 ## Evolution
 
@@ -105,4 +109,4 @@ This document evolves at phase transitions and milestone boundaries.
 4. Update Context with current state
 
 ---
-*Last updated: 2026-06-17 — Phase 6 complete; v1.1 Hover Preview requirements (HOVER-01..04) all validated, zero-eager-iframe non-regression held*
+*Last updated: 2026-06-17 after v1.1 Hover Preview milestone — shipped + tagged; full PROJECT.md evolution review complete; awaiting next milestone scope*

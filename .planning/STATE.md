@@ -2,9 +2,9 @@
 gsd_state_version: 1.0
 milestone: v1.1
 milestone_name: Hover Preview
-status: unknown
-stopped_at: Completed 06-03-PLAN.md (human-verify approved); Phase 06 ready for verification
-last_updated: "2026-06-17T21:32:35.693Z"
+status: milestone_complete
+stopped_at: v1.1 Hover Preview shipped, archived, and tagged (v1.1). Awaiting next milestone scope.
+last_updated: "2026-06-17T23:52:59.580Z"
 progress:
   total_phases: 1
   completed_phases: 1
@@ -16,15 +16,15 @@ progress:
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-06-16)
+See: .planning/PROJECT.md (updated 2026-06-17)
 
 **Core value:** The front page presents Michelle's body of work as an immediately browsable, cinematic, YouTube-style set of carousel rows.
-**Current focus:** Phase 06 — hover-preview
+**Current focus:** Between milestones — v1.0 + v1.1 shipped. Plan next via `/gsd:new-milestone`.
 
 ## Current Position
 
-Phase: 06
-Plan: Not started
+Milestone: v1.1 Hover Preview — SHIPPED 2026-06-17 (tag v1.1)
+Next: awaiting new milestone scope
 
 ## Performance Metrics
 
@@ -114,7 +114,7 @@ None yet.
 
 [Issues that affect future work]
 
-- [v1.1] Phase 6 must not regress QUAL-03: home initial render must keep ZERO eager iframes — previews lazy-instantiate only on hover/focus intent. This is a hard non-regression gate for the milestone.
+None open. (v1.1 QUAL-03 zero-eager-iframe non-regression gate held — verified in `build/index.html` and human-checked in browser.)
 
 ## Session Continuity
 

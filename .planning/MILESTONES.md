@@ -1,5 +1,22 @@
 # Milestones
 
+## v1.1 Hover Preview (Shipped: 2026-06-17)
+
+**Phases completed:** 1 phase, 3 plans, 7 tasks
+**Timeline:** 2026-06-16 → 2026-06-17 (2 days, 19 commits)
+**Diff:** 22 files changed, +2,431 / −21 (src only: 7 files, +502 / −4)
+**Live:** https://wolfwdavid.github.io/michelle_ngo_seven/
+
+**Delivered:** YouTube-style hover-to-preview on the carousel home — hovering or keyboard-focusing a card lazy-instantiates that video's real, muted-autoplaying Vimeo/YouTube embed after a short intent delay, while preserving the v1.0 zero-eager-iframe LCP guarantee and degrading gracefully for reduced-motion and touch users.
+
+**Key accomplishments:**
+
+- Authored the full HOVER-01..04 + D-08 test contract (1 new + 2 extended Vitest suites) that executes RED, pinning the muted-autoplay URL, the zero-eager-iframe gate, the hover/focus intent lifecycle, and the reduced-motion/touch gating before any implementation exists.
+- Turned the Wave 0 RED bar GREEN for HOVER-01/02/04 + D-08: shipped a pure source-agnostic `buildPreviewUrl` muted-autoplay URL builder and extended the shared `VideoCard` with one additive `preview` prop that lazy-mounts a single muted iframe after ~500ms hover/focus intent (with ~150ms grace teardown), gated by `{#if active}` so the card ships zero eager iframes until intent.
+- Threaded the card-level preview from 06-02 into the only opt-in surface — `CarouselRow` — gated to fire ONLY on hover-capable, fine-pointer, non-reduced-motion devices (`canPreview = hoverCapable && !reduceMotion`, passed as `preview={canPreview}`), warmed the Vimeo/YouTube origins on the home route (hints only, zero iframe), and turned the load-bearing CarouselRow positive-control RED GREEN — full suite 251/251.
+
+---
+
 ## v1.0 MVP (Shipped: 2026-06-16)
 
 **Phases completed:** 5 phases, 17 plans, 26 tasks
